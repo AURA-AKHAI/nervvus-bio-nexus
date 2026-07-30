@@ -1,24 +1,327 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroImg from "@/assets/hero-neural.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "NERVVUS | Neuro-Regulação e Alta Performance Executiva" },
+      {
+        name: "description",
+        content:
+          "Reprograme o seu sistema nervoso e escale a sua liderança sem colapso. Mentoria executiva NERVVUS em neuro-regulação, biohacking e arquitetura de decisão.",
+      },
+      {
+        property: "og:title",
+        content: "NERVVUS | Neuro-Regulação e Alta Performance Executiva",
+      },
+      {
+        property: "og:description",
+        content:
+          "Convergência entre neuro-regulação aplicada, biohacking executivo e arquitetura de negócios para líderes de alta cúpula.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const navLinks = [
+  { label: "Metodologia", href: "#metodo" },
+  { label: "Soluções (Prisma)", href: "#prisma" },
+  { label: "O Fundador", href: "#aplicacao" },
+];
+
+const problemas = [
+  {
+    titulo: "Frequência Cardíaca x Tom Vagal",
+    texto:
+      "O esgotamento silencioso da tomada de decisão sob estresse contínuo.",
+    indice: "01",
+  },
+  {
+    titulo: "Visão de Visor x Visão Panorâmica",
+    texto:
+      "Como o estado de alerta constante reduz a sua capacidade estratégica.",
+    indice: "02",
+  },
+  {
+    titulo: "O Teto de Vidro Biológico",
+    texto:
+      "Você não pode escalar sua empresa além da capacidade do seu próprio sistema nervoso.",
+    indice: "03",
+  },
+];
+
+const pilares = [
+  {
+    n: "Pilar 01",
+    titulo: "Neuro-Regulação Aplicada",
+    texto:
+      "Protocolos de regulação autonômica para sustentar clareza e compostura em ambientes de pressão extrema.",
+  },
+  {
+    n: "Pilar 02",
+    titulo: "Energy Design & Bio-Mapeamento",
+    texto:
+      "Leitura de marcadores biológicos e desenho de ciclos de energia alinhados à agenda executiva.",
+  },
+  {
+    n: "Pilar 03",
+    titulo: "Governança Pessoal & Escalabilidade",
+    texto:
+      "Estruturas de decisão, delegação e ritmo que permitem crescer sem comprometer o organismo.",
+  },
+];
+
+function Synapse() {
+  return (
+    <svg
+      viewBox="0 0 400 60"
+      className="h-12 w-full text-primary/60"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 40 H90 l12 -22 l14 34 l12 -26 l10 14 H240 l14 -18 l12 24 l10 -12 H400"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <circle cx="128" cy="26" r="2.5" fill="currentColor" />
+      <circle cx="266" cy="32" r="2.5" fill="currentColor" />
+    </svg>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <header className="fixed inset-x-0 top-4 z-50 px-4">
+        <nav className="glass-panel mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3">
+          <a
+            href="#top"
+            className="font-display text-sm font-bold tracking-[0.35em] text-foreground"
+          >
+            NERVVUS
+          </a>
+          <div className="hidden items-center gap-8 md:flex">
+            {navLinks.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                className="text-xs tracking-wide text-muted-foreground transition-colors hover:text-primary"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <a
+            href="#aplicacao"
+            className="rounded-full border border-primary/40 px-4 py-2 text-[11px] font-medium tracking-wider text-primary transition-all hover:bg-primary/10 hover:shadow-[0_0_24px_-4px_var(--primary)]"
+          >
+            Solicitar Aplicação
+          </a>
+        </nav>
+      </header>
+
+      <main id="top">
+        {/* Hero */}
+        <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-24">
+          <img
+            src={heroImg}
+            alt="Rede de sinapses bioluminescentes"
+            width={1920}
+            height={1280}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_10%,var(--background)_78%)]" />
+          <div className="relative mx-auto max-w-4xl text-center">
+            <span className="inline-block rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-[10px] tracking-[0.28em] text-primary uppercase">
+              Tecnologia Biológica & Alta Performance Corporativa
+            </span>
+            <h1 className="font-display mt-8 text-4xl leading-[1.08] font-bold tracking-tight md:text-6xl">
+              Reprograme o Seu Sistema Nervoso.{" "}
+              <span className="text-primary">Escale a Sua Liderança</span> sem
+              Colapso.
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              A convergência entre neuro-regulação aplicada, biohacking
+              executivo e arquitetura de negócios para líderes de alta cúpula.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href="#aplicacao"
+                className="neon-glow bg-primary text-primary-foreground rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
+              >
+                Iniciar Aplicação Seleta →
+              </a>
+              <a
+                href="#metodo"
+                className="glass-panel rounded-full px-7 py-3.5 text-sm font-medium transition-colors hover:border-primary/50"
+              >
+                Conhecer o Método
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Problema */}
+        <section className="px-6 py-28">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="reveal font-display max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
+              O Custo Invisível do Sucesso sem Regulação
+            </h2>
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {problemas.map((p) => (
+                <article
+                  key={p.indice}
+                  className="reveal glass-panel group rounded-2xl p-8 transition-all hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_var(--primary)]"
+                >
+                  <span className="font-display text-primary/50 text-xs tracking-[0.3em]">
+                    {p.indice}
+                  </span>
+                  <h3 className="font-display mt-5 text-lg font-semibold">
+                    {p.titulo}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {p.texto}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PRISMA */}
+        <section id="prisma" className="px-6 py-28">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
+              Ecossistema de Soluções Executivas
+            </h2>
+            <p className="reveal mt-3 text-sm tracking-[0.2em] text-primary/70 uppercase">
+              A Geometria Sagrada da Alta Performance
+            </p>
+
+            <article className="reveal glass-panel neon-glow mt-14 rounded-3xl p-8 text-left md:p-12">
+              <span className="rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase">
+                Base & Liderança Individual
+              </span>
+              <h3 className="font-display mt-6 text-2xl font-bold md:text-3xl">
+                Mentoria PRISMA
+              </h3>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                O ponto de partida da Jornada NERVVUS. Alinhamento biomecânico,
+                mental e neuro-regulatório para CEOs e fundadores.
+              </p>
+              <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                {[
+                  "Diagnóstico de Carga Alostática",
+                  "Recalibragem de Foco & Tom Vagal",
+                  "Arquitetura de Tomada de Decisão sob Pressão",
+                ].map((t, i) => (
+                  <li
+                    key={t}
+                    className="rounded-xl border border-border/60 bg-secondary/40 p-5 text-sm"
+                  >
+                    <span className="font-display text-primary text-xs">
+                      0{i + 1}
+                    </span>
+                    <p className="mt-2 leading-relaxed">{t}</p>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#aplicacao"
+                className="bg-primary text-primary-foreground mt-9 inline-block rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
+              >
+                Aplicar para Mentoria PRISMA
+              </a>
+            </article>
+          </div>
+        </section>
+
+        {/* Método */}
+        <section id="metodo" className="px-6 py-28">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
+              O Método NERVVUS
+            </h2>
+            <Synapse />
+            <div className="grid gap-6 md:grid-cols-3">
+              {pilares.map((p) => (
+                <article
+                  key={p.n}
+                  className="reveal glass-panel rounded-2xl p-8 transition-all hover:border-primary/40"
+                >
+                  <span className="text-primary text-[10px] tracking-[0.3em] uppercase">
+                    {p.n}
+                  </span>
+                  <h3 className="font-display mt-4 text-lg font-semibold">
+                    {p.titulo}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {p.texto}
+                  </p>
+                  <div className="mt-6 flex items-end gap-1">
+                    {[10, 22, 14, 30, 18, 26, 12, 34, 16].map((h, i) => (
+                      <span
+                        key={i}
+                        className="w-1.5 rounded-full bg-primary/40"
+                        style={{ height: `${h}px` }}
+                      />
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Aplicação */}
+        <section id="aplicacao" className="px-6 py-28">
+          <div className="reveal glass-panel mx-auto max-w-3xl rounded-3xl border-primary/40 p-10 text-center shadow-[0_0_80px_-40px_var(--primary)] md:p-16">
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
+              Apenas para Líderes Prontos para o Próximo Nível
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Trabalhamos com um número restrito de mentorados por ciclo para
+              garantir atendimento direto e ultra-personalizado.
+            </p>
+            <a
+              href="mailto:executivo@nervvus.com?subject=Diagn%C3%B3stico%20Neuro-Estrat%C3%A9gico"
+              className="neon-glow bg-primary text-primary-foreground mt-10 inline-block rounded-full px-9 py-4 text-sm font-semibold transition-transform hover:scale-[1.03]"
+            >
+              Agendar Diagnóstico Neuro-Estratégico
+            </a>
+            <p className="mt-5 text-xs tracking-wide text-muted-foreground">
+              Acesso mediante análise de perfil executivo.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border/60 px-6 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
+          <span className="font-display tracking-[0.3em] text-foreground">
+            NERVVUS
+          </span>
+          <div className="flex gap-6">
+            <a href="#top" className="transition-colors hover:text-primary">
+              Política de Privacidade
+            </a>
+            <a href="#top" className="transition-colors hover:text-primary">
+              Termos de Uso
+            </a>
+            <a
+              href="mailto:executivo@nervvus.com"
+              className="transition-colors hover:text-primary"
+            >
+              executivo@nervvus.com
+            </a>
+          </div>
+          <span>© {new Date().getFullYear()} NERVVUS. Todos os direitos reservados.</span>
+        </div>
+      </footer>
     </div>
   );
 }
