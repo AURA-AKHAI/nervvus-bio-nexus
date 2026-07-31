@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      lead_requests: {
+        Row: {
+          cargo: string | null
+          created_at: string
+          email: string
+          empresa: string | null
+          faturamento: string | null
+          id: string
+          mensagem: string | null
+          nome: string
+          origem: string
+          status: Database["public"]["Enums"]["lead_status"]
+          telefone: string | null
+          updated_at: string
+        }
+        Insert: {
+          cargo?: string | null
+          created_at?: string
+          email: string
+          empresa?: string | null
+          faturamento?: string | null
+          id?: string
+          mensagem?: string | null
+          nome: string
+          origem?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          telefone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cargo?: string | null
+          created_at?: string
+          email?: string
+          empresa?: string | null
+          faturamento?: string | null
+          id?: string
+          mensagem?: string | null
+          nome?: string
+          origem?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          telefone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +67,13 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      lead_status:
+        | "novo"
+        | "em_analise"
+        | "qualificado"
+        | "agendado"
+        | "recusado"
+        | "fechado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +200,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      lead_status: [
+        "novo",
+        "em_analise",
+        "qualificado",
+        "agendado",
+        "recusado",
+        "fechado",
+      ],
+    },
   },
 } as const
