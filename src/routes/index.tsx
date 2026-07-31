@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-neural.jpg";
+import { LeadForm } from "@/components/LeadForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -287,15 +288,7 @@ function Index() {
               Trabalhamos com um número restrito de mentorados por ciclo para
               garantir atendimento direto e ultra-personalizado.
             </p>
-            <a
-              href="mailto:executivo@nervvus.com?subject=Diagn%C3%B3stico%20Neuro-Estrat%C3%A9gico"
-              className="neon-glow bg-primary text-primary-foreground mt-10 inline-block rounded-full px-9 py-4 text-sm font-semibold transition-transform hover:scale-[1.03]"
-            >
-              Agendar Diagnóstico Neuro-Estratégico
-            </a>
-            <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-              Acesso mediante análise de perfil executivo.
-            </p>
+            <LeadForm />
           </div>
         </section>
       </main>
