@@ -9,22 +9,26 @@ export const submitLead = createServerFn({ method: "POST" })
       "@/integrations/supabase/client.server"
     );
 
-    const { error } = await supabaseAdmin.from("lead_requests").insert({
-      nome: data.nome,
-      email: data.email.toLowerCase(),
-      telefone: data.telefone,
-      empresa: data.empresa,
-      cargo: data.cargo,
-      faturamento: data.faturamento || null,
-      mensagem: data.mensagem || null,
-      origem: "landing_page",
-      status: "novo",
-    });
+    const { data: inserted, error } = await supabaseAdmin
+      .from("lead_requests")
+      .insert({
+        nome: data.nome,
+        email: data.email.toLowerCase(),
+        telefone: data.telefone,
+        empresa: data.empresa,
+        cargo: data.cargo,
+        faturamento: data.faturamento || null,
+        mensagem: data.mensagem || null,
+        origem: "landing_page",
+        status: "novo",
+      })
+      .select("id")
+      .single();
 
-    if (error) {
-      console.error("[leads] insert failed", error.message);
+    if (error || !inserted) {
+      console.error("[leads] insert failed", error?.message);
       throw new Error("Não foi possível registar a sua aplicação.");
     }
 
-    return { ok: true as const };
+    return { ok: true as const, leadId: inserted.id };
   });
