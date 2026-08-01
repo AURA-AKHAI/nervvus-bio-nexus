@@ -267,8 +267,8 @@ export function LeadForm() {
         className="neon-glow bg-primary text-primary-foreground mt-9 w-full rounded-full px-9 py-4 text-sm font-semibold transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {mutation.isPending
-          ? "A registar aplicação…"
-          : "Agendar Diagnóstico Neuro-Estratégico"}
+          ? "A registar perfil…"
+          : "Ver horários disponíveis"}
       </button>
       <p className="mt-5 text-center text-xs tracking-wide text-muted-foreground">
         Acesso mediante análise de perfil executivo.
