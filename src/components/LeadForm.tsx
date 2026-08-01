@@ -132,6 +132,85 @@ export function LeadForm() {
     mutation.mutate(parsed.data);
   }
 
+  if (confirmed) {
+    return (
+      <div className="glass-panel mt-10 rounded-2xl border border-primary/40 p-8 text-left">
+        <p className="text-[10px] tracking-[0.22em] text-primary uppercase">
+          Estado: agendado
+        </p>
+        <h3 className="mt-3 text-xl font-semibold text-foreground">
+          Diagnóstico confirmado para {formatSlot(confirmed.start)}
+        </h3>
+        <p className="mt-3 text-sm text-muted-foreground">
+          O evento foi criado no calendário NERVVUS. Guarde este horário na sua agenda
+          executiva.
+        </p>
+        {confirmed.url && (
+          <a
+            href={confirmed.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="neon-glow bg-primary text-primary-foreground mt-6 inline-flex rounded-full px-7 py-3 text-sm font-semibold"
+          >
+            Abrir evento
+          </a>
+        )}
+      </div>
+    );
+  }
+
+  if (leadId) {
+    const slots = slotsQuery.data?.slots ?? [];
+    return (
+      <div className="glass-panel mt-10 rounded-2xl border border-border/70 p-8 text-left">
+        <p className="text-[10px] tracking-[0.22em] text-muted-foreground uppercase">
+          Etapa 2 — Selecione o horário
+        </p>
+        <h3 className="mt-3 text-lg font-semibold text-foreground">
+          Diagnóstico Neuro-Estratégico ·{" "}
+          {slotsQuery.data?.durationMinutes ?? 45} min
+        </h3>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Horários em {timeZone}, sincronizados com a agenda real.
+        </p>
+
+        {slotsQuery.isPending && (
+          <p className="mt-6 text-sm text-muted-foreground">A ler disponibilidade…</p>
+        )}
+        {slotsQuery.isError && (
+          <p className="mt-6 text-sm text-destructive">
+            Não foi possível ler o calendário. Tente novamente em instantes.
+          </p>
+        )}
+        {slotsQuery.isSuccess && slots.length === 0 && (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Sem horários disponíveis nos próximos dias. Entraremos em contacto.
+          </p>
+        )}
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          {slots.map((slot) => (
+            <button
+              key={slot.start}
+              type="button"
+              disabled={bookMutation.isPending}
+              onClick={() => bookMutation.mutate(slot)}
+              className="rounded-xl border border-border/70 bg-secondary/40 px-4 py-3 text-sm text-foreground transition-colors hover:border-primary/60 hover:shadow-[0_0_24px_-10px_var(--primary)] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {formatSlot(slot.start)}
+            </button>
+          ))}
+        </div>
+
+        {bookMutation.isPending && (
+          <p className="mt-5 text-xs tracking-wide text-muted-foreground">
+            A criar o evento no calendário…
+          </p>
+        )}
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={onSubmit} noValidate className="mt-10 text-left">
       <div className="grid gap-5 md:grid-cols-2">
