@@ -16,6 +16,9 @@ export type Database = {
     Tables: {
       lead_requests: {
         Row: {
+          agendado_em: string | null
+          calendar_event_id: string | null
+          calendar_event_url: string | null
           cargo: string | null
           created_at: string
           email: string
@@ -30,6 +33,9 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          agendado_em?: string | null
+          calendar_event_id?: string | null
+          calendar_event_url?: string | null
           cargo?: string | null
           created_at?: string
           email: string
@@ -44,6 +50,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          agendado_em?: string | null
+          calendar_event_id?: string | null
+          calendar_event_url?: string | null
           cargo?: string | null
           created_at?: string
           email?: string
