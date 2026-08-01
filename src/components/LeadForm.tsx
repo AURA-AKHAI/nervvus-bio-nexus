@@ -41,21 +41,36 @@ const campos: {
   },
 ];
 
+type Slot = { start: string; end: string };
+
 export function LeadForm() {
   const [values, setValues] = useState<LeadInput>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof LeadInput, string>>>(
     {},
   );
+  const [leadId, setLeadId] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<{ start: string; url: string } | null>(
+    null,
+  );
 
   const send = useServerFn(submitLead);
+  const fetchSlots = useServerFn(getAvailableSlots);
+  const book = useServerFn(bookDiagnostic);
+
+  const slotsQuery = useQuery({
+    queryKey: ["diagnostic-slots"],
+    queryFn: () => fetchSlots(),
+    enabled: Boolean(leadId) && !confirmed,
+    staleTime: 60_000,
+  });
+
   const mutation = useMutation({
     mutationFn: (data: LeadInput) => send({ data }),
-    onSuccess: () => {
-      setValues(empty);
+    onSuccess: (res) => {
       setErrors({});
-      toast.success("Aplicação registada", {
-        description:
-          "A sua solicitação entrou em análise de perfil executivo. Entraremos em contacto.",
+      setLeadId(res.leadId);
+      toast.success("Perfil registado", {
+        description: "Escolha agora o horário do seu diagnóstico.",
       });
     },
     onError: () => {
@@ -64,6 +79,37 @@ export function LeadForm() {
       });
     },
   });
+
+  const bookMutation = useMutation({
+    mutationFn: (slot: Slot) =>
+      book({ data: { leadId: leadId!, start: slot.start, end: slot.end } }),
+    onSuccess: (res) => {
+      setConfirmed({ start: res.start, url: res.url });
+      setValues(empty);
+      toast.success("Diagnóstico agendado", {
+        description: "O evento foi criado no calendário e o seu estado é 'agendado'.",
+      });
+    },
+    onError: () => {
+      toast.error("Não foi possível agendar", {
+        description: "Escolha outro horário ou tente novamente.",
+      });
+    },
+  });
+
+  const timeZone = slotsQuery.data?.timeZone ?? "Europe/Lisbon";
+
+  function formatSlot(iso: string) {
+    return new Intl.DateTimeFormat("pt-PT", {
+      timeZone,
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(iso));
+  }
+
 
   function update(name: keyof LeadInput, value: string) {
     setValues((v) => ({ ...v, [name]: value }));
