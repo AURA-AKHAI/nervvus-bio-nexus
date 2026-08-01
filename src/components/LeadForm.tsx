@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { submitLead } from "@/lib/leads.functions";
+import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
 
 const empty: LeadInput = {
