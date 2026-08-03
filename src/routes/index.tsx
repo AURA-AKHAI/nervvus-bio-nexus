@@ -262,7 +262,7 @@ function Index() {
                   <span className="text-primary text-[10px] tracking-[0.3em] uppercase">
                     {p.n}
                   </span>
-                  <h3 className="font-display mt-4 text-lg font-semibold">
+                  <h3 className="font-display mt-4 text-lg font-semibold whitespace-pre-line">
                     {p.titulo}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
