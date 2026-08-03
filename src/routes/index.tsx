@@ -63,9 +63,9 @@ const pilares = [
   },
   {
     n: "Pilar 02",
-    titulo: "Energy Design & Bio-Mapeamento",
+    titulo: "Energy Design &\nBio-Mapeamento",
     texto:
-      "Leitura de marcadores biológicos e desenho de ciclos de energia alinhados à agenda executiva.",
+      "Leitura de marcadores biológicos e desenho de ciclos de energia alinhados à assinatura pessoal e à agenda executiva do mentorado.",
   },
   {
     n: "Pilar 03",
@@ -210,9 +210,14 @@ function Index() {
               <h3 className="font-display mt-6 text-2xl font-bold md:text-3xl">
                 Mentoria PRISMA
               </h3>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
                 O ponto de partida da Jornada NERVVUS. Alinhamento biomecânico,
-                mental e neuro-regulatório para CEOs e fundadores.
+                mental e neuro-regulatório para CEOs e fundadores.{"\u00A0"}
+                {"\n"}A mentoria PRISMA faz uma varredura bottom-up (corpo para a
+                mente). Nós decompomos a rotina, o estresse reativo, as crenças
+                corporativas e a assinatura pessoal do executivo para criar uma
+                nova mecânica mais estável e sustentável.{"\n"}
+                {"\n"}
               </p>
               <ul className="mt-8 grid gap-4 md:grid-cols-3">
                 {[
@@ -257,7 +262,7 @@ function Index() {
                   <span className="text-primary text-[10px] tracking-[0.3em] uppercase">
                     {p.n}
                   </span>
-                  <h3 className="font-display mt-4 text-lg font-semibold">
+                  <h3 className="font-display mt-4 text-lg font-semibold whitespace-pre-line">
                     {p.titulo}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
