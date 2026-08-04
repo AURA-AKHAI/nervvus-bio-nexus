@@ -19,12 +19,14 @@ export type Database = {
           agendado_em: string | null
           calendar_event_id: string | null
           calendar_event_url: string | null
+          cancelado_em: string | null
           cargo: string | null
           created_at: string
           email: string
           empresa: string | null
           faturamento: string | null
           id: string
+          manage_token: string
           mensagem: string | null
           nome: string
           origem: string
@@ -36,12 +38,14 @@ export type Database = {
           agendado_em?: string | null
           calendar_event_id?: string | null
           calendar_event_url?: string | null
+          cancelado_em?: string | null
           cargo?: string | null
           created_at?: string
           email: string
           empresa?: string | null
           faturamento?: string | null
           id?: string
+          manage_token?: string
           mensagem?: string | null
           nome: string
           origem?: string
@@ -53,12 +57,14 @@ export type Database = {
           agendado_em?: string | null
           calendar_event_id?: string | null
           calendar_event_url?: string | null
+          cancelado_em?: string | null
           cargo?: string | null
           created_at?: string
           email?: string
           empresa?: string | null
           faturamento?: string | null
           id?: string
+          manage_token?: string
           mensagem?: string | null
           nome?: string
           origem?: string
@@ -83,6 +89,7 @@ export type Database = {
         | "agendado"
         | "recusado"
         | "fechado"
+        | "cancelado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -217,6 +224,7 @@ export const Constants = {
         "agendado",
         "recusado",
         "fechado",
+        "cancelado",
       ],
     },
   },

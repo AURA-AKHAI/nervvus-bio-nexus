@@ -29,6 +29,7 @@ async function gatewayFetch(path: string, init?: RequestInit) {
     console.error(`[calendar] gateway ${path} failed [${response.status}]: ${body}`);
     throw new Error(`Calendar request failed [${response.status}]: ${body}`);
   }
+  if (response.status === 204) return null;
   return response.json() as Promise<any>;
 }
 
@@ -141,33 +142,49 @@ export async function createDiagnosticEvent(params: {
   empresa: string;
   telefone: string;
   mensagem?: string | null;
+  manageUrl: string;
 }) {
-  const data = await gatewayFetch("/calendars/primary/events?conferenceDataVersion=1", {
-    method: "POST",
-    body: JSON.stringify({
-      summary: `Diagnóstico Neuro-Estratégico — ${params.nome}`,
-      description: [
-        `Lead: ${params.nome}`,
-        `Empresa: ${params.empresa}`,
-        `E-mail: ${params.email}`,
-        `Telefone: ${params.telefone}`,
-        params.mensagem ? `Contexto: ${params.mensagem}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-      start: { dateTime: params.start, timeZone: TIME_ZONE },
-      end: { dateTime: params.end, timeZone: TIME_ZONE },
-      conferenceData: {
-        createRequest: {
-          requestId: `nervvus-${Date.now()}`,
-          conferenceSolutionKey: { type: "hangoutsMeet" },
+  // sendUpdates=all: Google emails the official invitation to the attendee,
+  // which adds the event to their Google Calendar when accepted.
+  const data = await gatewayFetch(
+    "/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        summary: `Diagnóstico Neuro-Estratégico — ${params.nome}`,
+        description: [
+          `Lead: ${params.nome}`,
+          `Empresa: ${params.empresa}`,
+          `E-mail: ${params.email}`,
+          `Telefone: ${params.telefone}`,
+          params.mensagem ? `Contexto: ${params.mensagem}` : null,
+          `Gerir, alterar ou cancelar o agendamento (mín. 24h de antecedência): ${params.manageUrl}`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        start: { dateTime: params.start, timeZone: TIME_ZONE },
+        end: { dateTime: params.end, timeZone: TIME_ZONE },
+        attendees: [{ email: params.email, displayName: params.nome }],
+        conferenceData: {
+          createRequest: {
+            requestId: `nervvus-${Date.now()}`,
+            conferenceSolutionKey: { type: "hangoutsMeet" },
+          },
         },
-      },
-    }),
-  });
+      }),
+    },
+  );
 
   return {
     id: String(data?.id ?? ""),
     url: String(data?.hangoutLink ?? data?.htmlLink ?? ""),
   };
+}
+
+export async function deleteDiagnosticEvent(eventId: string) {
+  // sendUpdates=all: Google emails the cancellation notice to the attendee.
+  await gatewayFetch(
+    `/calendars/primary/events/${encodeURIComponent(eventId)}?sendUpdates=all`,
+    { method: "DELETE" },
+  );
 }
