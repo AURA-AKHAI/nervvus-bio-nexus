@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Convergência entre neuro-regulação aplicada, biohacking executivo e arquitetura de negócios para líderes de alta cúpula.",
+          "Reprograme o seu sistema nervoso e escale a sua liderança sem colapso. Mentoria executiva NERVVUS em neuro-regulação, biohacking e arquitetura de decisão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
