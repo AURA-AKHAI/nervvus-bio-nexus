@@ -140,9 +140,9 @@ function Index() {
             <span className="inline-block rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-[10px] tracking-[0.28em] text-primary uppercase">
               Tecnologia Biológica & Alta Performance Corporativa
             </span>
-            <h1 className="font-display mt-8 text-4xl leading-[1.08] font-bold tracking-tight md:text-6xl">
+            <h1 className="font-display mt-8 text-4xl leading-[1.08] font-bold tracking-tight md:text-6xl whitespace-pre-line">
               Reprograme o Seu Sistema Nervoso.{" "}
-              <span className="text-primary">Escale a Sua Liderança</span> sem
+              <span className="text-primary">{"\n"}Escale a Sua Liderança</span> sem
               Colapso.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
