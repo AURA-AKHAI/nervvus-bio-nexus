@@ -49,9 +49,11 @@ export function LeadForm() {
     {},
   );
   const [leadId, setLeadId] = useState<string | null>(null);
-  const [confirmed, setConfirmed] = useState<{ start: string; url: string } | null>(
-    null,
-  );
+  const [confirmed, setConfirmed] = useState<{
+    start: string;
+    url: string;
+    manageUrl: string;
+  } | null>(null);
 
   const send = useServerFn(submitLead);
   const fetchSlots = useServerFn(getAvailableSlots);
@@ -84,10 +86,11 @@ export function LeadForm() {
     mutationFn: (slot: Slot) =>
       book({ data: { leadId: leadId!, start: slot.start, end: slot.end } }),
     onSuccess: (res) => {
-      setConfirmed({ start: res.start, url: res.url });
+      const manageUrl = new URL(res.manageUrl, window.location.origin).href;
+      setConfirmed({ start: res.start, url: res.url, manageUrl });
       setValues(empty);
       toast.success("Diagnóstico agendado", {
-        description: "O evento foi criado no calendário e o seu estado é 'agendado'.",
+        description: "Enviámos o convite oficial do Google Agenda para o seu e-mail.",
       });
     },
     onError: () => {
@@ -142,19 +145,30 @@ export function LeadForm() {
           Diagnóstico confirmado para {formatSlot(confirmed.start)}
         </h3>
         <p className="mt-3 text-sm text-muted-foreground">
-          O evento foi criado no calendário NERVVUS. Guarde este horário na sua agenda
-          executiva.
+          Enviámos um convite oficial do Google Agenda para o seu e-mail com o link da
+          reunião — ao aceitar, o evento entra automaticamente no seu calendário.
         </p>
-        {confirmed.url && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {confirmed.url && (
+            <a
+              href={confirmed.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neon-glow bg-primary text-primary-foreground inline-flex rounded-full px-7 py-3 text-sm font-semibold"
+            >
+              Abrir reunião
+            </a>
+          )}
           <a
-            href={confirmed.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="neon-glow bg-primary text-primary-foreground mt-6 inline-flex rounded-full px-7 py-3 text-sm font-semibold"
+            href={confirmed.manageUrl}
+            className="inline-flex rounded-full border border-border/70 px-7 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/60"
           >
-            Abrir evento
+            Gerir agendamento
           </a>
-        )}
+        </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          Pode alterar ou cancelar o horário até 24h antes, através do link de gestão.
+        </p>
       </div>
     );
   }
