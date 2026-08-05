@@ -99,6 +99,25 @@ const faqItems = [
   },
 ];
 
+const estatisticas = [
+  {
+    valor: "-68%",
+    descricao: "Redução nos picos de reatividade emocional sob pressão crítica.",
+  },
+  {
+    valor: "+42%",
+    descricao: "Aumento na Variabilidade da Frequência Cardíaca (VRC / Resiliência).",
+  },
+  {
+    valor: "12 min",
+    descricao: "Tempo médio diário necessário para aplicar os protocolos de regulação.",
+  },
+  {
+    valor: "100%",
+    descricao: "Foco em decisões de alto impacto com presença e clareza noética.",
+  },
+];
+
 function Synapse() {
   return (
     <svg
