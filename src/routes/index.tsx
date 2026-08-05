@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
 const navLinks = [
   { label: "Metodologia", href: "#metodo" },
   { label: "Soluções (Prisma)", href: "#prisma" },
-  { label: "O Fundador", href: "#aplicacao" },
+  { label: "O Fundador", href: "#fundador" },
 ];
 
 const problemas = [
@@ -380,6 +380,92 @@ function Index() {
                 </AccordionItem>
               ))}
             </Accordion>
+          </div>
+        </section>
+
+        {/* O Fundador */}
+        <section id="fundador" className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28">
+          {/* Cyber Grid Background */}
+          <div className="absolute inset-0 opacity-[0.03]" 
+               style={{ backgroundImage: 'linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+          
+          <div className="relative mx-auto max-w-6xl">
+            <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
+              {/* Coluna Esquerda: Retrato */}
+              <div className="reveal relative group">
+                <div className="absolute -inset-4 bg-primary/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#1F1F1F] bg-zinc-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+                  <img 
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800" 
+                    alt="Geovane Carvalho"
+                    className="h-full w-full object-cover grayscale brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-100"
+                  />
+                  <div className="absolute inset-0 border border-primary/10 group-hover:border-primary/30 transition-colors" />
+                </div>
+                {/* Glow biomórfico atrás */}
+                <div className="absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-primary/10 blur-[100px]" />
+              </div>
+
+              {/* Coluna Direita: Conteúdo */}
+              <div className="reveal space-y-8">
+                <div>
+                  <span className="font-display text-[10px] tracking-[0.4em] text-primary uppercase border border-primary/30 px-3 py-1 rounded-full">
+                    [ FUNDADOR & ESTRATEGISTA-CHEFE ]
+                  </span>
+                  <h2 className="font-display mt-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+                    Geovane Carvalho
+                  </h2>
+                  <p className="mt-4 text-xl font-medium text-primary/90">
+                    Unificando a Soberania Biológica à Maestria em Negócios.
+                  </p>
+                </div>
+
+                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                  <p>
+                    Especialista em decodificar conceitos complexos de neurociência e transformá-los em ferramentas práticas de gestão de alta performance, tomada de decisão sob pressão e mitigação do estresse crônico.
+                  </p>
+                  <p>
+                    Como facilitador de experiências de aprendizagem disruptivas, atua ativamente no ecossistema corporativo desenhando trilhas de alto valor que unificam o domínio biológico à maestria executiva — guiando comitês executivos, CEOs e líderes para estados sustentáveis de clareza mental e presenças viscerais.
+                  </p>
+                </div>
+
+                {/* Quote Box */}
+                <blockquote className="glass-panel border-l-4 border-primary/40 bg-[#141212] p-8 rounded-r-2xl">
+                  <span className="text-4xl text-primary/20 font-serif leading-none">"</span>
+                  <p className="text-lg italic text-foreground/90 -mt-4">
+                    A liderança do futuro não é medida apenas pelo faturamento da organização, mas pela capacidade biológica do líder de manter a sanidade, a presença e a clareza no olho da tempestade.
+                  </p>
+                  <cite className="mt-4 block text-sm font-semibold tracking-wider text-primary uppercase not-italic">
+                    — Geovane Carvalho
+                  </cite>
+                </blockquote>
+
+                {/* Pilares de Atuação */}
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {[
+                    { title: "Neurociência Aplicada", desc: "Tradução de mecânicas de VRC, tom vagal e regulação pré-frontal em rituais executivos." },
+                    { title: "Arquitetura de Decisão", desc: "Eliminação do ruído biológico e da fadiga mental para decisões de alto impacto financeiro." },
+                    { title: "Intervenção In-Company", desc: "Mapeamento somato-cognitivo e alinhamento biológico de comitês de liderança." }
+                  ].map((pilar, i) => (
+                    <div key={i} className="glass-panel group p-4 rounded-xl border-primary/5 hover:border-primary/20 transition-all">
+                      <div className="h-0.5 w-8 bg-primary/40 group-hover:w-full transition-all duration-500 mb-3" />
+                      <h4 className="font-display text-xs font-bold text-foreground mb-2">{pilar.title}</h4>
+                      <p className="text-[11px] leading-relaxed text-muted-foreground">{pilar.desc}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-4">
+                  <a
+                    href="#aplicacao"
+                    className="glass-panel inline-flex items-center gap-2 border-primary/30 px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
+                  >
+                    Solicitar Sessão de Mapeamento com Geovane Carvalho →
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
