@@ -158,38 +158,38 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     const successContent = {
       PRISMA: {
         title: "Acesso PRISMA Confirmado",
-        description: "O seu diagnóstico de alinhamento biomecânico foi agendado. Prepare-se para uma varredura profunda da sua rotina e estresse reativo.",
+        description: "O seu diagnóstico de alinhamento biomecânico foi agendado. O marco zero para a sua nova mecânica executiva começa agora.",
         steps: [
-          "Aceite o convite no Google Agenda para garantir o seu slot.",
-          "Mapeie os seus 3 principais picos de estresse da última semana.",
-          "Garanta privacidade total: falaremos sobre dados biológicos e métricas pessoais."
+          "Confirmação: Verifique o convite no seu Google Agenda (e o e-mail de confirmação).",
+          "Preparação: Mapeie os seus 3 principais picos de estresse ou reatividade da última semana.",
+          "Foco: Garanta um ambiente privado e silencioso para a nossa conexão neuro-estratégica."
         ]
       },
       VECTIS: {
         title: "Estratégia VECTIS Confirmada",
-        description: "O seu diagnóstico de liderança e escala foi agendado. Vamos analisar os gargalos operacionais que impedem a sua soberania executiva.",
+        description: "O seu diagnóstico de liderança e escala foi agendado. Vamos analisar os gargalos biológicos que impedem a sua soberania executiva.",
         steps: [
-          "Confirme a presença no convite enviado para o seu e-mail.",
-          "Traga uma visão clara do tempo que gasta em tarefas operacionais vs. estratégicas.",
-          "Ambiente executivo: a sessão exige foco total na arquitetura do seu negócio."
+          "Confirmação: Verifique o convite no seu Google Agenda (e o e-mail de confirmação).",
+          "Contexto: Traga uma visão clara do tempo que gasta hoje em tarefas operacionais vs. estratégicas.",
+          "Presença: A sessão exige foco total na arquitetura biológica da sua liderança."
         ]
       },
       HELIX: {
         title: "Protocolo HÉLIX Iniciado",
-        description: "O diagnóstico corporativo para o seu comitê executivo foi agendado. Iniciaremos a análise da cultura de alta performance da sua organização.",
+        description: "O diagnóstico corporativo foi agendado. Iniciaremos a análise da cultura de alta performance e resiliência da sua organização.",
         steps: [
-          "Sincronize o convite com a sua agenda corporativa.",
-          "Identifique os 2 departamentos com maior índice de burnout ou baixa performance.",
-          "Contexto B2B: prepare-se para discutir métricas de retenção e ROI de saúde mental."
+          "Confirmação: Sincronize o convite com a sua agenda corporativa.",
+          "Métricas: Identifique os 2 departamentos com maior índice de burnout ou baixa performance.",
+          "Estratégia: Prepare-se para discutir ROI de saúde mental e métricas de retenção de talentos."
         ]
       },
       DEFAULT: {
         title: "Acesso Confirmado",
-        description: "O seu diagnóstico neuro-estratégico foi agendado com sucesso e o convite oficial já está no seu e-mail.",
+        description: "O seu diagnóstico neuro-estratégico foi agendado com sucesso. O convite oficial já está no seu e-mail.",
         steps: [
-          "Aceite o convite no seu Google Agenda para bloquear o slot.",
-          "Prepare o seu contexto atual para o diagnóstico biomecânico.",
-          "Garanta um ambiente privado para a conexão neuro-estratégica."
+          "Confirmação: Verifique o convite no seu Google Agenda (e o e-mail de confirmação).",
+          "Preparação: Prepare o seu contexto atual para o diagnóstico biomecânico.",
+          "Foco: Garanta um ambiente privado para a conexão neuro-estratégica."
         ]
       }
     };
