@@ -283,58 +283,148 @@ function Index() {
           </div>
         </section>
 
-        {/* PRISMA */}
-        <section id="prisma" className="px-6 py-28">
-          <div className="mx-auto max-w-5xl text-center">
-            <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Ecossistema de Soluções Executivas
-            </h2>
-            <p className="reveal mt-3 text-sm tracking-[0.2em] text-primary/70 uppercase">
-              A Geometria Sagrada da Alta Performance
-            </p>
-
-            <article className="reveal glass-panel neon-glow mt-14 rounded-3xl p-8 text-left md:p-12">
-              <span className="rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase">
-                Base & Liderança Individual
-              </span>
-              <h3 className="font-display mt-6 text-2xl font-bold md:text-3xl">
-                Mentoria PRISMA
-              </h3>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
-                O ponto de partida da Jornada NERVVUS. Alinhamento biomecânico,
-                mental e neuro-regulatório para CEOs e fundadores.{"\u00A0"}
-                {"\n"}A mentoria PRISMA faz uma varredura bottom-up (corpo para a
-                mente). Nós decompomos a rotina, o estresse reativo, as crenças
-                corporativas e a assinatura pessoal do executivo para criar uma
-                nova mecânica mais estável e sustentável.{"\n"}
-                {"\n"}
+        {/* Soluções e Mentorias */}
+        <section id="prisma" className="px-6 py-28 relative overflow-hidden">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center mb-16">
+              <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
+                Ecossistema de Soluções Executivas
+              </h2>
+              <p className="reveal mt-3 text-sm tracking-[0.2em] text-primary/70 uppercase">
+                A Geometria Sagrada da Alta Performance
               </p>
-              <ul className="mt-8 grid gap-4 md:grid-cols-3">
-                {[
-                  "Diagnóstico de Carga Alostática",
-                  "Recalibragem de Foco & Tom Vagal",
-                  "Arquitetura de Tomada de Decisão sob Pressão",
-                ].map((t, i) => (
-                  <li
-                    key={t}
-                    className="rounded-xl border border-border/60 bg-secondary/40 p-5 text-sm"
-                  >
-                    <span className="font-display text-primary text-xs">
-                      0{i + 1}
-                    </span>
-                    <p className="mt-2 leading-relaxed">{t}</p>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#aplicacao"
-                className="bg-primary text-primary-foreground mt-9 inline-block rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-              >
-                Aplicar para Mentoria PRISMA
-              </a>
-            </article>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3">
+              {/* Card 1: Mentoria PRISMA */}
+              <article className="reveal glass-panel group relative flex flex-col rounded-3xl p-8 border border-[#222222] bg-[#121212] transition-all duration-500 hover:scale-[1.02] hover:border-primary/60">
+                <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                
+                <span className="inline-block rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase mb-6">
+                  [ GEOMETRIA 01 — LIDERANÇA INDIVIDUAL BASAL ]
+                </span>
+                
+                <h3 className="font-display text-2xl font-bold md:text-3xl">
+                  Mentoria PRISMA
+                </h3>
+                <p className="mt-2 text-primary/80 font-medium italic text-sm">
+                  "A Decomposição e Organização da Luz Porta do Líder."
+                </p>
+                
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground flex-grow">
+                  O marco zero da jornada NERVVUS. Decodificação biológica, cognitiva e energética para CEOs e fundadores que precisam eliminar a névoa mental e reordenar o próprio sistema nervoso.
+                </p>
+
+                <div className="mt-8 space-y-3">
+                  <div className="text-[10px] tracking-widest text-primary/50 uppercase font-bold">Destaques:</div>
+                  {[
+                    "Diagnóstico de Carga Alostática & VRC",
+                    "Interceptação Somática do Sequestro da Amígdala",
+                    "Reset de Foco e Resiliência Decisória"
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-foreground/90">
+                      <div className="h-1 w-1 rounded-full bg-primary" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#aplicacao"
+                  className="bg-primary text-primary-foreground mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:shadow-[0_0_20px_-5px_var(--primary)]"
+                >
+                  Aplicar para Mentoria PRISMA →
+                </a>
+              </article>
+
+              {/* Card 2: Mentoria VECTIS */}
+              <article className="reveal glass-panel group relative flex flex-col rounded-3xl p-8 border border-[#222222] bg-[#121212] transition-all duration-500 hover:scale-[1.02] hover:border-primary/60">
+                <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                
+                <span className="inline-block rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase mb-6">
+                  [ GEOMETRIA 02 — TRILHA DE ASCENSÃO DO LÍDER ]
+                </span>
+                
+                <h3 className="font-display text-2xl font-bold md:text-3xl">
+                  Mentoria VECTIS
+                </h3>
+                <p className="mt-2 text-primary/80 font-medium italic text-sm">
+                  "O Vetor de Força e Alavancagem da Soberania Executiva."
+                </p>
+                
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground flex-grow">
+                  Trilha de desenvolvimento empilhável e contínua desenhada para alavancar a presença, comunicação de alto impacto e liderança consciente sob pressão extrema.
+                </p>
+
+                <div className="mt-8 space-y-3">
+                  <div className="text-[10px] tracking-widest text-primary/50 uppercase font-bold">Níveis da Trilha:</div>
+                  {[
+                    { label: "Starter", time: "4 Semanas", desc: "Iniciação e Regulação Basal" },
+                    { label: "Advanced", time: "8 Semanas", desc: "Consolidação & Comunicação" },
+                    { label: "Mastery", time: "12 Semanas", desc: "Soberania & Arquitetura" }
+                  ].map((level) => (
+                    <div key={level.label} className="flex flex-col gap-1 p-3 rounded-xl bg-primary/5 border border-primary/10">
+                      <div className="flex justify-between items-center">
+                        <span className="text-[10px] font-bold text-primary uppercase tracking-tighter">{level.label}</span>
+                        <span className="text-[9px] text-muted-foreground">{level.time}</span>
+                      </div>
+                      <span className="text-[11px] text-foreground/80">{level.desc}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#aplicacao"
+                  className="border border-primary/40 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/5"
+                >
+                  Selecionar Trilha VECTIS →
+                </a>
+              </article>
+
+              {/* Card 3: Mentoria HÉLIX */}
+              <article className="reveal glass-panel group relative flex flex-col rounded-3xl p-8 border border-[#222222] bg-[#121212] transition-all duration-500 hover:scale-[1.02] hover:border-primary/60">
+                <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                
+                <span className="inline-block rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase mb-6">
+                  [ GEOMETRIA 03 — SINCRONIA CORPORATIVA & TIMES ]
+                </span>
+                
+                <h3 className="font-display text-2xl font-bold md:text-3xl">
+                  Mentoria HÉLIX
+                </h3>
+                <p className="mt-2 text-primary/80 font-medium italic text-sm">
+                  "A Espiral Ascendente de Performance e Cultura Organizacional."
+                </p>
+                
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground flex-grow">
+                  Solução B2B / In-Company focada em alinhar a biologia do comitê executivo e equipes-chave. Unificação de times para eliminar a toxicidade reativa e instaurar uma cultura de alta coerência.
+                </p>
+
+                <div className="mt-8 space-y-3">
+                  <div className="text-[10px] tracking-widest text-primary/50 uppercase font-bold">Entregáveis:</div>
+                  {[
+                    "Alinhamento Somato-Cognitivo para Comitês",
+                    "Protocolos de Coerência & Redução de Absenteísmo",
+                    "Breathwork Corporativo & Gestão de Crise"
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-foreground/90">
+                      <div className="h-1 w-1 rounded-full bg-primary" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#aplicacao"
+                  className="glass-panel border-primary/30 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/10 hover:border-primary/60"
+                >
+                  Solicitar Proposta HÉLIX →
+                </a>
+              </article>
+            </div>
           </div>
         </section>
+
 
         {/* Método */}
         <section id="metodo" className="px-6 py-28">
