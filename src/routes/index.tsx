@@ -118,6 +118,27 @@ const estatisticas = [
   },
 ];
 
+const depoimentos = [
+  {
+    nome: "Ricardo Schmidt",
+    cargo: "CEO & Founder",
+    empresa: "Apex Logistics",
+    texto: "A mentoria PRISMA mudou completamente minha relação com o estresse reativo. Hoje tomo decisões multimilionárias com uma clareza que eu não sabia ser biologicamente possível.",
+  },
+  {
+    nome: "Helena Viana",
+    cargo: "COO",
+    empresa: "TechFlow Systems",
+    texto: "Eu acreditava que o colapso era o preço do crescimento. O Método NERVVUS me mostrou que a minha biologia é o meu maior ativo estratégico, não um obstáculo.",
+  },
+  {
+    nome: "Marcus Thorne",
+    cargo: "Managing Director",
+    empresa: "Global Equity Partners",
+    texto: "Protocolos cirúrgicos e pragmáticos. Diferente de tudo o que existe no mercado de coaching executivo. Foco total em regulação e soberania neural.",
+  },
+];
+
 function Synapse() {
   return (
     <svg
