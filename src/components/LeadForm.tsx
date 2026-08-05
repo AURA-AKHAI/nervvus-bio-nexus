@@ -155,6 +155,47 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
 
 
   if (confirmed) {
+    const successContent = {
+      PRISMA: {
+        title: "Acesso PRISMA Confirmado",
+        description: "O seu diagnóstico de alinhamento biomecânico foi agendado. Prepare-se para uma varredura profunda da sua rotina e estresse reativo.",
+        steps: [
+          "Aceite o convite no Google Agenda para garantir o seu slot.",
+          "Mapeie os seus 3 principais picos de estresse da última semana.",
+          "Garanta privacidade total: falaremos sobre dados biológicos e métricas pessoais."
+        ]
+      },
+      VECTIS: {
+        title: "Estratégia VECTIS Confirmada",
+        description: "O seu diagnóstico de liderança e escala foi agendado. Vamos analisar os gargalos operacionais que impedem a sua soberania executiva.",
+        steps: [
+          "Confirme a presença no convite enviado para o seu e-mail.",
+          "Traga uma visão clara do tempo que gasta em tarefas operacionais vs. estratégicas.",
+          "Ambiente executivo: a sessão exige foco total na arquitetura do seu negócio."
+        ]
+      },
+      HELIX: {
+        title: "Protocolo HÉLIX Iniciado",
+        description: "O diagnóstico corporativo para o seu comitê executivo foi agendado. Iniciaremos a análise da cultura de alta performance da sua organização.",
+        steps: [
+          "Sincronize o convite com a sua agenda corporativa.",
+          "Identifique os 2 departamentos com maior índice de burnout ou baixa performance.",
+          "Contexto B2B: prepare-se para discutir métricas de retenção e ROI de saúde mental."
+        ]
+      },
+      DEFAULT: {
+        title: "Acesso Confirmado",
+        description: "O seu diagnóstico neuro-estratégico foi agendado com sucesso e o convite oficial já está no seu e-mail.",
+        steps: [
+          "Aceite o convite no seu Google Agenda para bloquear o slot.",
+          "Prepare o seu contexto atual para o diagnóstico biomecânico.",
+          "Garanta um ambiente privado para a conexão neuro-estratégica."
+        ]
+      }
+    };
+
+    const content = successContent[type as keyof typeof successContent] || successContent.DEFAULT;
+
     return (
       <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="flex flex-col items-center text-center">
@@ -174,10 +215,10 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
             </svg>
           </div>
           <h3 className="font-display text-2xl font-bold text-foreground">
-            Acesso Confirmado
+            {content.title}
           </h3>
           <p className="mt-3 text-sm text-muted-foreground max-w-sm">
-            O seu diagnóstico neuro-estratégico foi agendado com sucesso e o convite oficial já está no seu e-mail.
+            {content.description}
           </p>
         </div>
 
@@ -211,11 +252,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
                 Próximos Passos
               </p>
               <ul className="space-y-3">
-                {[
-                  "Aceite o convite no seu Google Agenda para bloquear o slot.",
-                  "Prepare o seu contexto atual para o diagnóstico biomecânico.",
-                  "Garanta um ambiente privado para a conexão neuro-estratégica."
-                ].map((step, i) => (
+                {content.steps.map((step, i) => (
                   <li key={i} className="flex gap-3 text-sm text-foreground/80">
                     <span className="flex-shrink-0 text-primary font-mono text-xs">{i + 1}.</span>
                     {step}
