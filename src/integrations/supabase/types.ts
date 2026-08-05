@@ -30,6 +30,8 @@ export type Database = {
           mensagem: string | null
           nome: string
           origem: string
+          reminder_24h_sent: boolean | null
+          reminder_2h_sent: boolean | null
           status: Database["public"]["Enums"]["lead_status"]
           telefone: string | null
           updated_at: string
@@ -49,6 +51,8 @@ export type Database = {
           mensagem?: string | null
           nome: string
           origem?: string
+          reminder_24h_sent?: boolean | null
+          reminder_2h_sent?: boolean | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
           updated_at?: string
@@ -68,6 +72,8 @@ export type Database = {
           mensagem?: string | null
           nome?: string
           origem?: string
+          reminder_24h_sent?: boolean | null
+          reminder_2h_sent?: boolean | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
           updated_at?: string
