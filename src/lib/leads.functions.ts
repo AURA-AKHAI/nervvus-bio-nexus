@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-
 import { leadSchema } from "./leads.schema";
 
 export const submitLead = createServerFn({ method: "POST" })
@@ -9,7 +8,7 @@ export const submitLead = createServerFn({ method: "POST" })
       "@/integrations/supabase/client.server"
     );
 
-    const { data: inserted, error } = await supabaseAdmin
+    const { data: inserted, error } = await (supabaseAdmin
       .from("lead_requests")
       .insert({
         nome: data.nome,
@@ -23,8 +22,7 @@ export const submitLead = createServerFn({ method: "POST" })
         custom_fields: data.custom_fields || {},
         origem: "landing_page",
         status: "novo",
-
-      })
+      } as any) as any)
       .select("id")
       .single();
 
