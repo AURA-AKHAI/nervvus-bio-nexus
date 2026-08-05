@@ -156,38 +156,98 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
 
   if (confirmed) {
     return (
-      <div className="glass-panel mt-10 rounded-2xl border border-primary/40 p-8 text-left">
-        <p className="text-[10px] tracking-[0.22em] text-primary uppercase">
-          Estado: agendado
-        </p>
-        <h3 className="mt-3 text-xl font-semibold text-foreground">
-          Diagnóstico confirmado para {formatSlot(confirmed.start)}
-        </h3>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Enviámos um convite oficial do Google Agenda para o seu e-mail com o link da
-          reunião — ao aceitar, o evento entra automaticamente no seu calendário.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {confirmed.url && (
-            <a
-              href={confirmed.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neon-glow bg-primary text-primary-foreground inline-flex rounded-full px-7 py-3 text-sm font-semibold"
+      <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="flex flex-col items-center text-center">
+          <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/20">
+            <svg
+              className="h-8 w-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              Abrir reunião
-            </a>
-          )}
-          <a
-            href={confirmed.manageUrl}
-            className="inline-flex rounded-full border border-border/70 px-7 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/60"
-          >
-            Gerir agendamento
-          </a>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+          <h3 className="font-display text-2xl font-bold text-foreground">
+            Acesso Confirmado
+          </h3>
+          <p className="mt-3 text-sm text-muted-foreground max-w-sm">
+            O seu diagnóstico neuro-estratégico foi agendado com sucesso e o convite oficial já está no seu e-mail.
+          </p>
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">
-          Pode alterar ou cancelar o horário até 24h antes, através do link de gestão.
-        </p>
+
+        <div className="glass-panel mt-10 rounded-2xl border border-primary/20 p-8 text-left">
+          <div className="space-y-6">
+            <div>
+              <p className="text-[10px] tracking-[0.22em] text-muted-foreground uppercase">
+                Detalhes da Sessão
+              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-secondary/50 flex items-center justify-center border border-border/50">
+                  <svg className="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    {formatSlot(confirmed.start)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Duração: 45 minutos · Timezone: {timeZone}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="h-px bg-border/40" />
+
+            <div>
+              <p className="text-[10px] tracking-[0.22em] text-muted-foreground uppercase mb-4">
+                Próximos Passos
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Aceite o convite no seu Google Agenda para bloquear o slot.",
+                  "Prepare o seu contexto atual para o diagnóstico biomecânico.",
+                  "Garanta um ambiente privado para a conexão neuro-estratégica."
+                ].map((step, i) => (
+                  <li key={i} className="flex gap-3 text-sm text-foreground/80">
+                    <span className="flex-shrink-0 text-primary font-mono text-xs">{i + 1}.</span>
+                    {step}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            {confirmed.url && (
+              <a
+                href={confirmed.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neon-glow bg-primary text-primary-foreground flex-1 rounded-full px-7 py-3.5 text-center text-sm font-semibold transition-transform hover:scale-[1.02]"
+              >
+                Abrir Sala de Reunião
+              </a>
+            )}
+            <a
+              href={confirmed.manageUrl}
+              className="flex-1 rounded-full border border-border/70 px-7 py-3.5 text-center text-sm font-semibold text-foreground transition-all hover:border-primary/60 hover:bg-primary/5"
+            >
+              Reagendar Diagnóstico
+            </a>
+          </div>
+          
+          <p className="mt-6 text-center text-[10px] text-muted-foreground uppercase tracking-widest">
+            Acompanhe o seu e-mail para atualizações críticas.
+          </p>
+        </div>
       </div>
     );
   }
@@ -329,4 +389,3 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     </form>
   );
 }
-
