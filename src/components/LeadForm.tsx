@@ -123,18 +123,24 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
   }
 
 
-  function update(name: keyof LeadInput, value: string) {
-    console.log(`[LeadForm] Update ${name}:`, value);
-    setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
+  function update(name: string, value: string, isCustom = false) {
+    if (isCustom) {
+      setValues((v) => ({
+        ...v,
+        custom_fields: { ...(v.custom_fields || {}), [name]: value },
+      }));
+    } else {
+      setValues((v) => ({ ...v, [name as keyof LeadInput]: value }));
+      if (errors[name as keyof LeadInput])
+        setErrors((e) => ({ ...e, [name]: undefined }));
+    }
   }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log("[LeadForm] Submitting values:", values);
-    const parsed = leadSchema.safeParse(values);
+    const dataToValidate = { ...values, trilha: type };
+    const parsed = leadSchema.safeParse(dataToValidate);
     if (!parsed.success) {
-      console.warn("[LeadForm] Validation failed:", parsed.error.format());
       const next: Partial<Record<keyof LeadInput, string>> = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof LeadInput;
@@ -144,9 +150,9 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       toast.error("Verifique os campos destacados.");
       return;
     }
-    console.log("[LeadForm] Validation passed, calling mutation...");
     mutation.mutate(parsed.data);
   }
+
 
   if (confirmed) {
     return (
