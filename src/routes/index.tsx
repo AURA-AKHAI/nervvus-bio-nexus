@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import heroImg from "@/assets/hero-neural.jpg";
 import { LeadForm } from "@/components/LeadForm";
+import { LeadModal, type MentoriaType } from "@/components/LeadModal";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -159,8 +162,16 @@ function Synapse() {
 }
 
 function Index() {
+  const [modalType, setModalType] = useState<MentoriaType | null>(null);
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <LeadModal 
+        isOpen={!!modalType} 
+        onClose={() => setModalType(null)} 
+        type={modalType || "PRISMA"} 
+      />
+
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <nav className="glass-panel mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3">
           <a
@@ -329,12 +340,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("PRISMA")}
                   className="bg-primary text-primary-foreground mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:shadow-[0_0_20px_-5px_var(--primary)]"
                 >
                   Aplicar para Mentoria PRISMA →
-                </a>
+                </button>
+
               </article>
 
               {/* Card 2: Mentoria VECTIS */}
@@ -373,12 +385,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("VECTIS")}
                   className="border border-primary/40 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/5"
                 >
                   Selecionar Trilha VECTIS →
-                </a>
+                </button>
+
               </article>
 
               {/* Card 3: Mentoria HÉLIX */}
@@ -414,12 +427,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("HELIX")}
                   className="glass-panel border-primary/30 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/10 hover:border-primary/60"
                 >
                   Solicitar Proposta HÉLIX →
-                </a>
+                </button>
+
               </article>
             </div>
           </div>
@@ -568,13 +582,14 @@ function Index() {
                 </div>
 
                 <div className="pt-4">
-                  <a
-                    href="#aplicacao"
+                  <button
+                    onClick={() => setModalType("PRISMA")}
                     className="glass-panel inline-flex items-center gap-2 border-primary/30 px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
                   >
                     Solicitar Sessão de Mapeamento com Geovane Carvalho →
-                  </a>
+                  </button>
                 </div>
+
               </div>
             </div>
           </div>

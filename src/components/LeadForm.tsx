@@ -15,9 +15,10 @@ const empty: LeadInput = {
   cargo: "",
   faturamento: "",
   mensagem: "",
+  custom_fields: {},
 };
 
-const campos: {
+const defaultCampos: {
   name: keyof LeadInput;
   label: string;
   type?: string;
@@ -43,7 +44,15 @@ const campos: {
 
 type Slot = { start: string; end: string };
 
-export function LeadForm() {
+interface LeadFormProps {
+  type?: "PRISMA" | "VECTIS" | "HELIX";
+  customQuestions?: { name: string; label: string; placeholder: string; type?: string }[];
+  ctaLabel?: string;
+  onSuccess?: () => void;
+}
+
+export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFormProps) {
+
   const [values, setValues] = useState<LeadInput>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof LeadInput, string>>>(
     {},
@@ -114,18 +123,24 @@ export function LeadForm() {
   }
 
 
-  function update(name: keyof LeadInput, value: string) {
-    console.log(`[LeadForm] Update ${name}:`, value);
-    setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
+  function update(name: string, value: string, isCustom = false) {
+    if (isCustom) {
+      setValues((v) => ({
+        ...v,
+        custom_fields: { ...(v.custom_fields || {}), [name]: value },
+      }));
+    } else {
+      setValues((v) => ({ ...v, [name as keyof LeadInput]: value }));
+      if (errors[name as keyof LeadInput])
+        setErrors((e) => ({ ...e, [name]: undefined }));
+    }
   }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log("[LeadForm] Submitting values:", values);
-    const parsed = leadSchema.safeParse(values);
+    const dataToValidate = { ...values, trilha: type };
+    const parsed = leadSchema.safeParse(dataToValidate);
     if (!parsed.success) {
-      console.warn("[LeadForm] Validation failed:", parsed.error.format());
       const next: Partial<Record<keyof LeadInput, string>> = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof LeadInput;
@@ -135,9 +150,9 @@ export function LeadForm() {
       toast.error("Verifique os campos destacados.");
       return;
     }
-    console.log("[LeadForm] Validation passed, calling mutation...");
     mutation.mutate(parsed.data);
   }
+
 
   if (confirmed) {
     return (
@@ -232,7 +247,7 @@ export function LeadForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="mt-10 text-left">
       <div className="grid gap-5 md:grid-cols-2">
-        {campos.map((c) => (
+        {defaultCampos.map((c) => (
           <div key={c.name} className={c.full ? "md:col-span-2" : undefined}>
             <label
               htmlFor={c.name}
@@ -244,7 +259,7 @@ export function LeadForm() {
               id={c.name}
               name={c.name}
               type={c.type ?? "text"}
-              value={values[c.name] ?? ""}
+              value={(values[c.name] as string) ?? ""}
               onChange={(e) => update(c.name, e.target.value)}
               placeholder={c.placeholder}
               aria-invalid={Boolean(errors[c.name])}
@@ -253,6 +268,26 @@ export function LeadForm() {
             {errors[c.name] && (
               <p className="mt-1.5 text-xs text-destructive">{errors[c.name]}</p>
             )}
+          </div>
+        ))}
+
+        {customQuestions && customQuestions.map((q) => (
+          <div key={q.name} className="md:col-span-2">
+            <label
+              htmlFor={q.name}
+              className="text-[10px] tracking-[0.22em] text-muted-foreground uppercase"
+            >
+              {q.label}
+            </label>
+            <input
+              id={q.name}
+              name={q.name}
+              type={q.type ?? "text"}
+              value={values.custom_fields?.[q.name] ?? ""}
+              onChange={(e) => update(q.name, e.target.value, true)}
+              placeholder={q.placeholder}
+              className="mt-2 w-full rounded-xl border border-border/70 bg-secondary/40 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/60 focus:shadow-[0_0_24px_-10px_var(--primary)]"
+            />
           </div>
         ))}
 
@@ -286,7 +321,7 @@ export function LeadForm() {
       >
         {mutation.isPending
           ? "A registar perfil…"
-          : "Ver horários disponíveis"}
+          : ctaLabel || "Ver horários disponíveis"}
       </button>
       <p className="mt-5 text-center text-xs tracking-wide text-muted-foreground">
         Acesso mediante análise de perfil executivo.
@@ -294,3 +329,4 @@ export function LeadForm() {
     </form>
   );
 }
+
