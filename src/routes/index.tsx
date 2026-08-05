@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import heroImg from "@/assets/hero-neural.jpg";
+import founderAsset from "@/assets/founder-geovane.png.asset.json";
 import { LeadForm } from "@/components/LeadForm";
 import { LeadModal, type MentoriaType } from "@/components/LeadModal";
 import {
@@ -522,7 +523,7 @@ function Index() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#1F1F1F] bg-zinc-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
                   <img 
-                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800" 
+                    src={founderAsset.url} 
                     alt="Geovane Carvalho"
                     className="h-full w-full object-cover grayscale brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-100"
                   />
