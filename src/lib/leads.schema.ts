@@ -39,6 +39,11 @@ export const leadSchema = z.object({
     .max(1500, { message: "Máximo de 1500 caracteres." })
     .optional()
     .or(z.literal("")),
+  trilha: z
+    .enum(["PRISMA", "VECTIS", "HELIX"])
+    .optional(),
+  custom_fields: z.record(z.string()).optional(),
 });
+
 
 export type LeadInput = z.infer<typeof leadSchema>;
