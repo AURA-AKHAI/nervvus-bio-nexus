@@ -236,6 +236,32 @@ function Index() {
           </div>
         </section>
 
+        {/* Estatísticas */}
+        <section className="px-6 py-28 relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="mx-auto max-w-6xl">
+            <h2 className="reveal font-display text-center text-3xl font-bold tracking-tight md:text-4xl mb-16">
+              Impacto Mensurável na Alta Performance
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {estatisticas.map((stat, i) => (
+                <div 
+                  key={i} 
+                  className="reveal glass-panel group relative rounded-2xl p-8 transition-all hover:border-primary/50"
+                >
+                  <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="font-display text-4xl font-bold text-primary tracking-tight md:text-5xl">
+                    {stat.valor}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground italic">
+                    {stat.descricao}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* PRISMA */}
         <section id="prisma" className="px-6 py-28">
           <div className="mx-auto max-w-5xl text-center">
