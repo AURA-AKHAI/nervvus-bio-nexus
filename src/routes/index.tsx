@@ -340,12 +340,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("PRISMA")}
                   className="bg-primary text-primary-foreground mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:shadow-[0_0_20px_-5px_var(--primary)]"
                 >
                   Aplicar para Mentoria PRISMA →
-                </a>
+                </button>
+
               </article>
 
               {/* Card 2: Mentoria VECTIS */}
@@ -384,12 +385,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("VECTIS")}
                   className="border border-primary/40 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/5"
                 >
                   Selecionar Trilha VECTIS →
-                </a>
+                </button>
+
               </article>
 
               {/* Card 3: Mentoria HÉLIX */}
@@ -425,12 +427,13 @@ function Index() {
                   ))}
                 </div>
 
-                <a
-                  href="#aplicacao"
+                <button
+                  onClick={() => setModalType("HELIX")}
                   className="glass-panel border-primary/30 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/10 hover:border-primary/60"
                 >
                   Solicitar Proposta HÉLIX →
-                </a>
+                </button>
+
               </article>
             </div>
           </div>
