@@ -118,6 +118,27 @@ const estatisticas = [
   },
 ];
 
+const depoimentos = [
+  {
+    nome: "Ricardo Schmidt",
+    cargo: "CEO & Founder",
+    empresa: "Apex Logistics",
+    texto: "A mentoria PRISMA mudou completamente minha relação com o estresse reativo. Hoje tomo decisões multimilionárias com uma clareza que eu não sabia ser biologicamente possível.",
+  },
+  {
+    nome: "Helena Viana",
+    cargo: "COO",
+    empresa: "TechFlow Systems",
+    texto: "Eu acreditava que o colapso era o preço do crescimento. O Método NERVVUS me mostrou que a minha biologia é o meu maior ativo estratégico, não um obstáculo.",
+  },
+  {
+    nome: "Marcus Thorne",
+    cargo: "Managing Director",
+    empresa: "Global Equity Partners",
+    texto: "Protocolos cirúrgicos e pragmáticos. Diferente de tudo o que existe no mercado de coaching executivo. Foco total em regulação e soberania neural.",
+  },
+];
+
 function Synapse() {
   return (
     <svg
@@ -465,6 +486,53 @@ function Index() {
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Depoimentos */}
+        <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-16 text-center">
+              <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
+                Soberania Biológica na Prática
+              </h2>
+              <p className="reveal mt-4 text-base text-muted-foreground">
+                O que líderes de alta cúpula dizem sobre a reprogramação do sistema nervoso.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {depoimentos.map((dep, i) => (
+                <article
+                  key={i}
+                  className="reveal glass-panel flex flex-col justify-between rounded-2xl p-8 transition-all hover:border-primary/30"
+                >
+                  <div>
+                    <div className="flex gap-1 mb-6">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <svg key={s} className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/90 italic mb-8">
+                      "{dep.texto}"
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center font-display text-xs font-bold text-primary">
+                      {dep.nome.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-foreground">{dep.nome}</h4>
+                      <p className="text-[11px] text-muted-foreground uppercase tracking-wider">
+                        {dep.cargo} @ {dep.empresa}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
