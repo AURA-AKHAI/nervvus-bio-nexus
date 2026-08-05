@@ -19,8 +19,11 @@ export const submitLead = createServerFn({ method: "POST" })
         cargo: data.cargo,
         faturamento: data.faturamento || null,
         mensagem: data.mensagem || null,
+        trilha: data.trilha || null,
+        custom_fields: data.custom_fields || {},
         origem: "landing_page",
         status: "novo",
+
       })
       .select("id")
       .single();
