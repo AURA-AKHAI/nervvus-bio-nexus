@@ -1,15 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import heroImg from "@/assets/hero-neural.jpg";
-import founderAsset from "@/assets/founder-geovane.png.asset.json";
-import { LeadForm } from "@/components/LeadForm";
-import { LeadModal, type MentoriaType } from "@/components/LeadModal";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import heroAvifSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=avif&as=srcset";
+import heroWebpSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=webp&as=srcset";
+import heroJpgSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=jpeg&as=srcset";
+import heroFallback from "@/assets/hero-neural.jpg?w=1280&format=jpeg";
+import { heroLqip } from "@/lib/hero-lqip";
+import founderAsset from "@/assets/founder-geovane.webp.asset.json";
+import type { MentoriaType } from "@/components/LeadModal";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+// Code-split: the qualification modal and lead form (with all the scheduling
+// logic) stay out of the initial bundle and load on demand.
+const LeadModal = lazy(() =>
+  import("@/components/LeadModal").then((m) => ({ default: m.LeadModal })),
+);
+const LeadForm = lazy(() =>
+  import("@/components/LeadForm").then((m) => ({ default: m.LeadForm })),
+);
+
+/** Warms the modal/form chunk on hover intent so opening feels instant. */
+const prefetchLeadModal = () => {
+  void import("@/components/LeadModal");
+};
 
 
 export const Route = createFileRoute("/")({
@@ -32,6 +49,17 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      // LCP hero image: start the download during HTML parsing, before JS/CSS.
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/avif",
+        imageSrcSet: heroAvifSrcset,
+        imageSizes: "100vw",
+        fetchPriority: "high",
+      },
     ],
   }),
   component: Index,

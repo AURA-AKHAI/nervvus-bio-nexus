@@ -20,9 +20,3 @@ declare module "*&format=webp" {
   const src: string;
   export default src;
 }
-
-/** Tiny inline placeholder (data URI): import lqip from "./img.jpg?w=24&format=webp" */
-declare module "*?w=24&format=webp" {
-  const src: string;
-  export default src;
-}
