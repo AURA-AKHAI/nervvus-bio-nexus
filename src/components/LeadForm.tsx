@@ -115,14 +115,17 @@ export function LeadForm() {
 
 
   function update(name: keyof LeadInput, value: string) {
+    console.log(`[LeadForm] Update ${name}:`, value);
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
   }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    console.log("[LeadForm] Submitting values:", values);
     const parsed = leadSchema.safeParse(values);
     if (!parsed.success) {
+      console.warn("[LeadForm] Validation failed:", parsed.error.format());
       const next: Partial<Record<keyof LeadInput, string>> = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof LeadInput;
@@ -132,6 +135,7 @@ export function LeadForm() {
       toast.error("Verifique os campos destacados.");
       return;
     }
+    console.log("[LeadForm] Validation passed, calling mutation...");
     mutation.mutate(parsed.data);
   }
 
