@@ -525,6 +525,9 @@ function Index() {
                   <img 
                     src={founderAsset.url} 
                     alt="Geovane Carvalho"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover grayscale brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-100"
                   />
                   <div className="absolute inset-0 border border-primary/10 group-hover:border-primary/30 transition-colors" />
