@@ -15,9 +15,10 @@ const empty: LeadInput = {
   cargo: "",
   faturamento: "",
   mensagem: "",
+  custom_fields: {},
 };
 
-const campos: {
+const defaultCampos: {
   name: keyof LeadInput;
   label: string;
   type?: string;
@@ -43,7 +44,15 @@ const campos: {
 
 type Slot = { start: string; end: string };
 
-export function LeadForm() {
+interface LeadFormProps {
+  type?: "PRISMA" | "VECTIS" | "HELIX";
+  customQuestions?: { name: string; label: string; placeholder: string; type?: string }[];
+  ctaLabel?: string;
+  onSuccess?: () => void;
+}
+
+export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFormProps) {
+
   const [values, setValues] = useState<LeadInput>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof LeadInput, string>>>(
     {},
