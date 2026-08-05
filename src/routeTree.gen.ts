@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GerirTokenRouteImport } from './routes/gerir/$token'
+import { Route as ApiPublicLeadsExportRouteImport } from './routes/api/public/leads-export'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const GerirTokenRoute = GerirTokenRouteImport.update({
   path: '/gerir/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLeadsExportRoute = ApiPublicLeadsExportRouteImport.update({
+  id: '/api/public/leads-export',
+  path: '/api/public/leads-export',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gerir/$token'
+  fullPaths: '/' | '/gerir/$token' | '/api/public/leads-export'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gerir/$token'
-  id: '__root__' | '/' | '/gerir/$token'
+  to: '/' | '/gerir/$token' | '/api/public/leads-export'
+  id: '__root__' | '/' | '/gerir/$token' | '/api/public/leads-export'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GerirTokenRoute: typeof GerirTokenRoute
+  ApiPublicLeadsExportRoute: typeof ApiPublicLeadsExportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GerirTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/leads-export': {
+      id: '/api/public/leads-export'
+      path: '/api/public/leads-export'
+      fullPath: '/api/public/leads-export'
+      preLoaderRoute: typeof ApiPublicLeadsExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GerirTokenRoute: GerirTokenRoute,
+  ApiPublicLeadsExportRoute: ApiPublicLeadsExportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
