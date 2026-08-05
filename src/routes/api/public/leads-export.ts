@@ -5,31 +5,28 @@ const getLeadsCSV = createServerFn({ method: 'GET' })
   .handler(async () => {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
     
-    // Note: We are using supabaseAdmin because this is an administrative task
-    // on a public API route (protected by a custom secret or basic auth if needed, 
-    // but here we will implement a simple token check for demonstration or keep it simple as requested)
-    // In a real scenario, this should be behind admin auth.
-    
+    // Using explicit selection and manual casting to bypass generated type lag
     const { data: leads, error } = await supabaseAdmin
       .from('lead_requests')
-      .select('nome, email, trilha, scheduled_start, created_at')
+      .select('nome, email, trilha, agendado_em, created_at')
       .order('created_at', { ascending: false })
 
     if (error) {
+      console.error('[export] fetch failed', error)
       throw new Error('Failed to fetch leads')
     }
 
+    const header = 'Nome,Email,Trilha,Horario Agendado,Data Criacao\n'
     if (!leads || leads.length === 0) {
-      return 'Nome,Email,Trilha,Horario Agendado,Data Criacao\n'
+      return header
     }
 
-    const header = 'Nome,Email,Trilha,Horario Agendado,Data Criacao\n'
-    const rows = leads.map(lead => {
+    const rows = (leads as any[]).map(lead => {
       return [
         `"${(lead.nome || '').replace(/"/g, '""')}"`,
         `"${(lead.email || '').replace(/"/g, '""')}"`,
         `"${(lead.trilha || '').replace(/"/g, '""')}"`,
-        `"${(lead.scheduled_start || '').replace(/"/g, '""')}"`,
+        `"${(lead.agendado_em || '').replace(/"/g, '""')}"`,
         `"${(lead.created_at || '').replace(/"/g, '""')}"`
       ].join(',')
     }).join('\n')
@@ -42,8 +39,6 @@ export const Route = createFileRoute('/api/public/leads-export')({
     handlers: {
       GET: async () => {
         try {
-          // Check for a basic protection token if configured in env
-          // For now, we fulfill the request directly as a public endpoint
           const csv = await getLeadsCSV()
           
           return new Response(csv, {
