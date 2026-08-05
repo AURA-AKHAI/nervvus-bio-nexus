@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-neural.jpg";
 import { LeadForm } from "@/components/LeadForm";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,6 +78,24 @@ const pilares = [
     titulo: "Governança Pessoal & Escalabilidade",
     texto:
       "Estruturas de decisão, delegação e ritmo que permitem crescer sem comprometer o organismo.",
+  },
+];
+
+const faqItems = [
+  {
+    question: "Não tenho tempo na minha agenda. Como encaixar os protocolos?",
+    answer:
+      "O Método NERVVUS não exige horas de estudos teóricos. Nossos protocolos de neuro-regulação são desenhados para micro-intervenções diárias de 7 a 12 minutos, integradas diretamente aos seus picos de estresse e tomadas de decisão ao longo do dia.",
+  },
+  {
+    question: "Já fiz terapia, coaching e mentorias tradicionais. Qual é o diferencial?",
+    answer:
+      "A maioria das abordagens trabalha 'top-down' (da mente para o corpo), tentando mudar pensamentos enquanto seu corpo continua em estado de alerta. A NERVVUS atua 'bottom-up' (da biologia para a cognição). Enquanto seu sistema nervoso estiver sequestrado pelo estresse, nenhuma técnica intelectual trará clareza sustentável.",
+  },
+  {
+    question: "Como é feito o acompanhamento na Mentoria PRISMA?",
+    answer:
+      "Trata-se de um acompanhamento individualizado e cirúrgico, com mapeamento biológico, análise de carga estressora (alostática) e sessões estratégicas focadas nos seus gargalos de liderança e tomada de decisão.",
   },
 ];
 
@@ -280,6 +304,37 @@ function Index() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5">
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-12 text-center">
+              <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
+                Perguntas Frequentes de Líderes e C-Levels
+              </h2>
+              <p className="reveal mt-4 text-base text-muted-foreground">
+                Esclarecimentos sobre o impacto e a viabilidade da metodologia na sua rotina.
+              </p>
+            </div>
+            
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {faqItems.map((item, index) => (
+                <AccordionItem 
+                  key={index} 
+                  value={`item-${index}`}
+                  className="reveal glass-panel rounded-2xl border-primary/10 px-6 overflow-hidden transition-all hover:border-primary/30"
+                >
+                  <AccordionTrigger className="font-display py-6 text-left text-base font-semibold hover:no-underline md:text-lg">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </section>
 
