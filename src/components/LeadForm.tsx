@@ -115,6 +115,7 @@ export function LeadForm() {
 
 
   function update(name: keyof LeadInput, value: string) {
+    console.log(`[LeadForm] Update ${name}:`, value);
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined }));
   }
