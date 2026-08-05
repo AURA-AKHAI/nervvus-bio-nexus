@@ -1,15 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import heroImg from "@/assets/hero-neural.jpg";
-import founderAsset from "@/assets/founder-geovane.png.asset.json";
-import { LeadForm } from "@/components/LeadForm";
-import { LeadModal, type MentoriaType } from "@/components/LeadModal";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import heroAvifSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=avif&as=srcset";
+import heroWebpSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=webp&as=srcset";
+import heroJpgSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=jpeg&as=srcset";
+import heroFallback from "@/assets/hero-neural.jpg?w=1280&format=jpeg";
+import { heroLqip } from "@/lib/hero-lqip";
+import founderAsset from "@/assets/founder-geovane.webp.asset.json";
+import type { MentoriaType } from "@/components/LeadModal";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+// Code-split: the qualification modal and lead form (with all the scheduling
+// logic) stay out of the initial bundle and load on demand.
+const LeadModal = lazy(() =>
+  import("@/components/LeadModal").then((m) => ({ default: m.LeadModal })),
+);
+const LeadForm = lazy(() =>
+  import("@/components/LeadForm").then((m) => ({ default: m.LeadForm })),
+);
+
+/** Warms the modal/form chunk on hover intent so opening feels instant. */
+const prefetchLeadModal = () => {
+  void import("@/components/LeadModal");
+};
 
 
 export const Route = createFileRoute("/")({
@@ -32,6 +49,17 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      // LCP hero image: start the download during HTML parsing, before JS/CSS.
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/avif",
+        imageSrcSet: heroAvifSrcset,
+        imageSizes: "100vw",
+        fetchPriority: "high",
+      },
     ],
   }),
   component: Index,
@@ -162,16 +190,117 @@ function Synapse() {
   );
 }
 
+/**
+ * Hero backdrop with progressive loading: a 90-byte inline placeholder paints
+ * immediately, then cross-fades to the responsive AVIF/WebP/JPEG image.
+ */
+function HeroBackground() {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    // Covers the case where the image finishes loading before hydration.
+    if (imgRef.current?.complete) setLoaded(true);
+  }, []);
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 scale-110 bg-cover bg-center blur-2xl transition-opacity duration-1000 ${
+          loaded ? "opacity-0" : "opacity-40"
+        }`}
+        style={{ backgroundImage: `url(${heroLqip})` }}
+      />
+      <picture>
+        <source type="image/avif" srcSet={heroAvifSrcset} sizes="100vw" />
+        <source type="image/webp" srcSet={heroWebpSrcset} sizes="100vw" />
+        <img
+          ref={imgRef}
+          src={heroFallback}
+          srcSet={heroJpgSrcset}
+          sizes="100vw"
+          alt="Rede de sinapses bioluminescentes"
+          width={1920}
+          height={1280}
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            loaded ? "opacity-40" : "opacity-0"
+          }`}
+        />
+      </picture>
+    </>
+  );
+}
+
+function FormSkeleton() {
+  return (
+    <div className="mx-auto mt-10 flex max-w-xl flex-col gap-4" aria-hidden="true">
+      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
+      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
+      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
+      <div className="mx-auto h-12 w-56 animate-pulse rounded-full bg-primary/20" />
+    </div>
+  );
+}
+
+/**
+ * Defers the lead form (and its scheduling chunk) until the application
+ * section approaches the viewport, keeping the initial bundle lean.
+ */
+function DeferredLeadForm() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef}>
+      {shouldLoad ? (
+        <Suspense fallback={<FormSkeleton />}>
+          <LeadForm />
+        </Suspense>
+      ) : (
+        <FormSkeleton />
+      )}
+    </div>
+  );
+}
+
 function Index() {
   const [modalType, setModalType] = useState<MentoriaType | null>(null);
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground antialiased">
-      <LeadModal 
-        isOpen={!!modalType} 
-        onClose={() => setModalType(null)} 
-        type={modalType || "PRISMA"} 
-      />
+      {modalType && (
+        <Suspense fallback={null}>
+          <LeadModal
+            isOpen
+            onClose={() => setModalType(null)}
+            type={modalType}
+          />
+        </Suspense>
+      )}
 
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <nav className="glass-panel mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3">
@@ -204,28 +333,31 @@ function Index() {
       <main id="top">
         {/* Hero */}
         <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-24">
-          <img
-            src={heroImg}
-            alt="Rede de sinapses bioluminescentes"
-            width={1920}
-            height={1280}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
-          />
+          <HeroBackground />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_10%,var(--background)_78%)]" />
           <div className="relative mx-auto max-w-4xl text-center">
-            <span className="inline-block rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-[10px] tracking-[0.28em] text-primary uppercase">
+            <span className="hero-enter inline-block rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-[10px] tracking-[0.28em] text-primary uppercase">
               Tecnologia Biológica & Alta Performance Corporativa
             </span>
-            <h1 className="font-display mt-8 text-4xl leading-[1.08] font-bold tracking-tight md:text-6xl whitespace-pre-line">
+            <h1
+              className="hero-enter font-display mt-8 text-4xl leading-[1.08] font-bold tracking-tight md:text-6xl whitespace-pre-line"
+              style={{ animationDelay: "120ms" }}
+            >
               Reprograme o Seu Sistema Nervoso.{" "}
               <span className="text-primary">{"\n"}Escale a Sua Liderança</span> sem
               Colapso.
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p
+              className="hero-enter mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
+              style={{ animationDelay: "240ms" }}
+            >
               A convergência entre neuro-regulação aplicada, biohacking
               executivo e arquitetura de negócios para líderes de alta cúpula.
             </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div
+              className="hero-enter mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+              style={{ animationDelay: "360ms" }}
+            >
               <a
                 href="#aplicacao"
                 className="neon-glow bg-primary text-primary-foreground rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
@@ -343,6 +475,8 @@ function Index() {
 
                 <button
                   onClick={() => setModalType("PRISMA")}
+                  onMouseEnter={prefetchLeadModal}
+                  onFocus={prefetchLeadModal}
                   className="bg-primary text-primary-foreground mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:shadow-[0_0_20px_-5px_var(--primary)]"
                 >
                   Aplicar para Mentoria PRISMA →
@@ -388,6 +522,8 @@ function Index() {
 
                 <button
                   onClick={() => setModalType("VECTIS")}
+                  onMouseEnter={prefetchLeadModal}
+                  onFocus={prefetchLeadModal}
                   className="border border-primary/40 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/5"
                 >
                   Selecionar Trilha VECTIS →
@@ -430,6 +566,8 @@ function Index() {
 
                 <button
                   onClick={() => setModalType("HELIX")}
+                  onMouseEnter={prefetchLeadModal}
+                  onFocus={prefetchLeadModal}
                   className="glass-panel border-primary/30 text-primary mt-10 w-full text-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:bg-primary/10 hover:border-primary/60"
                 >
                   Solicitar Proposta HÉLIX →
@@ -522,12 +660,12 @@ function Index() {
                 <div className="absolute -inset-4 bg-primary/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#1F1F1F] bg-zinc-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
-                  <img 
-                    src={founderAsset.url} 
+                  <img
+                    src={founderAsset.url}
                     alt="Geovane Carvalho"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    fetchPriority="high"
+                    fetchPriority="low"
                     className="h-full w-full object-cover grayscale brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-100"
                   />
                   <div className="absolute inset-0 border border-primary/10 group-hover:border-primary/30 transition-colors" />
@@ -588,6 +726,8 @@ function Index() {
                 <div className="pt-4">
                   <button
                     onClick={() => setModalType("PRISMA")}
+                    onMouseEnter={prefetchLeadModal}
+                    onFocus={prefetchLeadModal}
                     className="glass-panel inline-flex items-center gap-2 border-primary/30 px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
                   >
                     Solicitar Sessão de Mapeamento com Geovane Carvalho →
@@ -656,7 +796,7 @@ function Index() {
               Trabalhamos com um número restrito de mentorados por ciclo para
               garantir atendimento direto e ultra-personalizado.
             </p>
-            <LeadForm />
+            <DeferredLeadForm />
           </div>
         </section>
       </main>
