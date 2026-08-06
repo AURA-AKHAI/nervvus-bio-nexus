@@ -34,11 +34,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 const DeferredSection = ({ 
   children, 
   fallback,
-  className 
+  className,
+  id
 }: { 
   children: React.ReactNode; 
   fallback: React.ReactNode;
   className?: string;
+  id?: string;
 }) => {
   const [shouldRender, setShouldRender] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
