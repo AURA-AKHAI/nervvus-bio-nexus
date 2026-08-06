@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      // LCP hero image: start the download during HTML parsing, before JS/CSS.
+      // LCP hero image: start the download during HTML parsing.
       {
         rel: "preload",
         as: "image",
@@ -60,6 +60,7 @@ export const Route = createFileRoute("/")({
         imageSizes: "100vw",
         fetchPriority: "high",
       },
+      // Note: We skip preloading the founder image because it's below the fold.
     ],
   }),
   component: Index,
