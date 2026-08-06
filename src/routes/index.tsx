@@ -61,7 +61,7 @@ const DeferredSection = ({
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} id={id}>
       {shouldRender ? children : fallback}
     </div>
   );
@@ -780,7 +780,7 @@ function Index() {
           <div className="absolute inset-0 opacity-[0.03]" 
                style={{ backgroundImage: 'linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
           
-          <div className="relative mx-auto max-w-6xl">
+          <div className="relative mx-auto max-w-6xl" id="fundador">
             <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
               {/* Coluna Esquerda: Retrato */}
               <div className="reveal relative group">
