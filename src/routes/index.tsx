@@ -754,11 +754,11 @@ Conteúdo */}
                </blockquote>
                {/* Pilares de Atuação */}
                <div className="grid gap-4 sm:grid-cols-3">
-                 {[
-"Neurociência Aplicada", desc: "Tradução de mecânicas de VRC, tom vagal e regulação pré-frontal em rituais executivos." },
-"Arquitetura de Decisão", desc: "Eliminação do ruído biológico e da fadiga mental para decisões de alto impacto financeiro." },
-"Intervenção In-Company", desc: "Mapeamento somato-cognitivo e alinhamento biológico de comitês de liderança." }
-                 ].map((pilar, i) => (
+                  {[
+                    { title: "Neurociência Aplicada", desc: "Tradução de mecânicas de VRC, tom vagal e regulação pré-frontal em rituais executivos." },
+                    { title: "Arquitetura de Decisão", desc: "Eliminação do ruído biológico e da fadiga mental para decisões de alto impacto financeiro." },
+                    { title: "Intervenção In-Company", desc: "Mapeamento somato-cognitivo e alinhamento biológico de comitês de liderança." }
+                  ].map((pilar, i) => (
                    <div key={i} className="glass-panel group p-4 rounded-xl border-primary/5 hover:border-primary/20 transition-all">
                      <div className="h-0.5 w-8 bg-primary/40 group-hover:w-full transition-all duration-500 mb-3" />
                      <h4 className="font-display text-xs font-bold text-foreground mb-2">{pilar.title}</h4>
