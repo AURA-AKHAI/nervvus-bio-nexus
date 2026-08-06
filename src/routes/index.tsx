@@ -87,6 +87,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d2158f5e-680f-4b73-a889-b3ce85c91b65/id-preview-bb8f9248--36ba8805-fe99-46f3-9afe-fe885bf5a4f8.lovable.app-1785816348176.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d2158f5e-680f-4b73-a889-b3ce85c91b65/id-preview-bb8f9248--36ba8805-fe99-46f3-9afe-fe885bf5a4f8.lovable.app-1785816348176.png" },
     ],
     links: [
       // LCP hero image: start the download during HTML parsing.
