@@ -29,6 +29,8 @@ const prefetchLeadModal = () => {
 };
 
 
+import { Skeleton } from "@/components/ui/skeleton";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -377,6 +379,7 @@ function Index() {
 
         {/* Problema */}
         <section className="px-6 py-28 content-defer">
+          <Suspense fallback={<SectionSkeleton />}>
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
               O Custo Invisível do Sucesso sem Regulação
@@ -399,11 +402,12 @@ function Index() {
                 </article>
               ))}
             </div>
-          </div>
+          </Suspense>
         </section>
 
         {/* Estatísticas */}
         <section className="px-6 py-28 relative overflow-hidden content-defer">
+          <Suspense fallback={<StatSkeleton />}>
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-center text-3xl font-bold tracking-tight md:text-4xl mb-16">
@@ -425,7 +429,7 @@ function Index() {
                 </div>
               ))}
             </div>
-          </div>
+          </Suspense>
         </section>
 
         {/* Soluções e Mentorias */}
