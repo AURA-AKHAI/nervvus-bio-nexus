@@ -29,6 +29,44 @@ const prefetchLeadModal = () => {
 };
 
 
+import { Skeleton } from "@/components/ui/skeleton";
+
+const DeferredSection = ({ 
+  children, 
+  fallback,
+  className,
+  id
+}: { 
+  children: React.ReactNode; 
+  fallback: React.ReactNode;
+  className?: string;
+  id?: string;
+}) => {
+  const [shouldRender, setShouldRender] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={className} id={id}>
+      {shouldRender ? children : fallback}
+    </div>
+  );
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -49,6 +87,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d2158f5e-680f-4b73-a889-b3ce85c91b65/id-preview-bb8f9248--36ba8805-fe99-46f3-9afe-fe885bf5a4f8.lovable.app-1785816348176.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d2158f5e-680f-4b73-a889-b3ce85c91b65/id-preview-bb8f9248--36ba8805-fe99-46f3-9afe-fe885bf5a4f8.lovable.app-1785816348176.png" },
     ],
     links: [
       // LCP hero image: start the download during HTML parsing.
@@ -239,10 +279,76 @@ function HeroBackground() {
 function FormSkeleton() {
   return (
     <div className="mx-auto mt-10 flex max-w-xl flex-col gap-4" aria-hidden="true">
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="mx-auto h-12 w-56 animate-pulse rounded-full bg-primary/20" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="mx-auto h-12 w-56 rounded-full" />
+    </div>
+  );
+}
+
+function SectionSkeleton({ cards = 3 }: { cards?: number }) {
+  return (
+    <div className="mx-auto max-w-6xl py-10">
+      <Skeleton className="h-10 w-64 mb-14" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {Array.from({ length: cards }).map((_, i) => (
+          <div key={i} className="glass-panel rounded-2xl p-8 space-y-4">
+            <Skeleton className="h-3 w-12" />
+            <Skeleton className="h-6 w-3/4" />
+            <div className="space-y-2">
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-5/6" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StatSkeleton() {
+  return (
+    <div className="mx-auto max-w-6xl py-10">
+      <Skeleton className="h-10 w-80 mx-auto mb-16" />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="glass-panel rounded-2xl p-8 space-y-4">
+            <Skeleton className="h-12 w-20" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqSkeleton() {
+  return (
+    <div className="mx-auto max-w-3xl py-10 space-y-4">
+      <Skeleton className="h-10 w-64 mx-auto mb-12" />
+      {Array.from({ length: 3 }).map((_, i) => (
+        <Skeleton key={i} className="h-20 w-full rounded-2xl" />
+      ))}
+    </div>
+  );
+}
+
+function FounderSkeleton() {
+  return (
+    <div className="mx-auto max-w-6xl py-10">
+      <div className="grid gap-16 lg:grid-cols-2">
+        <Skeleton className="aspect-[4/5] w-full rounded-2xl" />
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-16 w-3/4" />
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -287,6 +393,7 @@ function DeferredLeadForm() {
     </div>
   );
 }
+
 
 function Index() {
   const [modalType, setModalType] = useState<MentoriaType | null>(null);
@@ -376,7 +483,10 @@ function Index() {
         </section>
 
         {/* Problema */}
-        <section className="px-6 py-28 content-defer">
+        <DeferredSection 
+          className="px-6 py-28 content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
               O Custo Invisível do Sucesso sem Regulação
@@ -400,10 +510,13 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* Estatísticas */}
-        <section className="px-6 py-28 relative overflow-hidden content-defer">
+        <DeferredSection 
+          className="px-6 py-28 relative overflow-hidden content-defer"
+          fallback={<StatSkeleton />}
+        >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-center text-3xl font-bold tracking-tight md:text-4xl mb-16">
@@ -426,10 +539,14 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* Soluções e Mentorias */}
-        <section id="prisma" className="px-6 py-28 relative overflow-hidden content-defer">
+        <DeferredSection 
+          id="prisma" 
+          className="px-6 py-28 relative overflow-hidden content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -577,11 +694,15 @@ function Index() {
               </article>
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
 
         {/* Método */}
-        <section id="metodo" className="px-6 py-28 content-defer">
+        <DeferredSection 
+          id="metodo" 
+          className="px-6 py-28 content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
               O Método NERVVUS
@@ -615,10 +736,13 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* FAQ */}
-        <section className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5 content-defer">
+        <DeferredSection 
+          className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5 content-defer"
+          fallback={<FaqSkeleton />}
+        >
           <div className="mx-auto max-w-3xl">
             <div className="mb-12 text-center">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -646,15 +770,19 @@ function Index() {
               ))}
             </Accordion>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* O Fundador */}
-        <section id="fundador" className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28 content-defer">
+        <DeferredSection 
+          id="fundador" 
+          className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28 content-defer"
+          fallback={<FounderSkeleton />}
+        >
           {/* Cyber Grid Background */}
           <div className="absolute inset-0 opacity-[0.03]" 
                style={{ backgroundImage: 'linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
           
-          <div className="relative mx-auto max-w-6xl">
+          <div className="relative mx-auto max-w-6xl" id="fundador">
             <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
               {/* Coluna Esquerda: Retrato */}
               <div className="reveal relative group">
@@ -736,11 +864,10 @@ function Index() {
                     Solicitar Sessão de Mapeamento com Geovane Carvalho →
                   </button>
                 </div>
-
               </div>
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* Depoimentos */}
         <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5 content-defer">
