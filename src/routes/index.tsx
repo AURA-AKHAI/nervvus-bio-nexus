@@ -31,6 +31,40 @@ const prefetchLeadModal = () => {
 
 import { Skeleton } from "@/components/ui/skeleton";
 
+const DeferredSection = ({ 
+  children, 
+  fallback,
+  className 
+}: { 
+  children: React.ReactNode; 
+  fallback: React.ReactNode;
+  className?: string;
+}) => {
+  const [shouldRender, setShouldRender] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={className}>
+      {shouldRender ? children : fallback}
+    </div>
+  );
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -378,8 +412,10 @@ function Index() {
         </section>
 
         {/* Problema */}
-        <section className="px-6 py-28 content-defer">
-          <Suspense fallback={<SectionSkeleton />}>
+        <DeferredSection 
+          className="px-6 py-28 content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
               O Custo Invisível do Sucesso sem Regulação
@@ -402,12 +438,14 @@ function Index() {
                 </article>
               ))}
             </div>
-          </Suspense>
-        </section>
+          </div>
+        </DeferredSection>
 
         {/* Estatísticas */}
-        <section className="px-6 py-28 relative overflow-hidden content-defer">
-          <Suspense fallback={<StatSkeleton />}>
+        <DeferredSection 
+          className="px-6 py-28 relative overflow-hidden content-defer"
+          fallback={<StatSkeleton />}
+        >
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-center text-3xl font-bold tracking-tight md:text-4xl mb-16">
@@ -429,8 +467,8 @@ function Index() {
                 </div>
               ))}
             </div>
-          </Suspense>
-        </section>
+          </div>
+        </DeferredSection>
 
         {/* Soluções e Mentorias */}
         <section id="prisma" className="px-6 py-28 relative overflow-hidden content-defer">
