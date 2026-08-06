@@ -124,6 +124,11 @@
   box-shadow: var(--glow-neon);
 }
 
+@utility content-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
 @utility reveal {
   opacity: 0;
   filter: blur(10px);
