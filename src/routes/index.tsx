@@ -830,8 +830,6 @@ function Index() {
                     Solicitar Sessão de Mapeamento com Geovane Carvalho →
                   </button>
                 </div>
-
-                </div>
               </div>
             </div>
           </div>
