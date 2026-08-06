@@ -376,7 +376,7 @@ function Index() {
         </section>
 
         {/* Problema */}
-        <section className="px-6 py-28">
+        <section className="px-6 py-28 content-defer">
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">
               O Custo Invisível do Sucesso sem Regulação
@@ -403,7 +403,7 @@ function Index() {
         </section>
 
         {/* Estatísticas */}
-        <section className="px-6 py-28 relative overflow-hidden">
+        <section className="px-6 py-28 relative overflow-hidden content-defer">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-center text-3xl font-bold tracking-tight md:text-4xl mb-16">
@@ -429,7 +429,7 @@ function Index() {
         </section>
 
         {/* Soluções e Mentorias */}
-        <section id="prisma" className="px-6 py-28 relative overflow-hidden">
+        <section id="prisma" className="px-6 py-28 relative overflow-hidden content-defer">
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -581,7 +581,7 @@ function Index() {
 
 
         {/* Método */}
-        <section id="metodo" className="px-6 py-28">
+        <section id="metodo" className="px-6 py-28 content-defer">
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
               O Método NERVVUS
@@ -618,7 +618,7 @@ function Index() {
         </section>
 
         {/* FAQ */}
-        <section className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5">
+        <section className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5 content-defer">
           <div className="mx-auto max-w-3xl">
             <div className="mb-12 text-center">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -649,7 +649,7 @@ function Index() {
         </section>
 
         {/* O Fundador */}
-        <section id="fundador" className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28">
+        <section id="fundador" className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28 content-defer">
           {/* Cyber Grid Background */}
           <div className="absolute inset-0 opacity-[0.03]" 
                style={{ backgroundImage: 'linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
@@ -741,7 +741,7 @@ function Index() {
         </section>
 
         {/* Depoimentos */}
-        <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5">
+        <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5 content-defer">
           <div className="mx-auto max-w-6xl">
             <div className="mb-16 text-center">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -788,7 +788,7 @@ function Index() {
         </section>
 
         {/* Aplicação */}
-        <section id="aplicacao" className="px-6 py-28">
+        <section id="aplicacao" className="px-6 py-28 content-defer">
           <div className="reveal glass-panel mx-auto max-w-3xl rounded-3xl border-primary/40 p-10 text-center shadow-[0_0_80px_-40px_var(--primary)] md:p-16">
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
               Apenas para Líderes Prontos para o Próximo Nível
