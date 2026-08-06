@@ -275,10 +275,46 @@ function HeroBackground() {
 function FormSkeleton() {
   return (
     <div className="mx-auto mt-10 flex max-w-xl flex-col gap-4" aria-hidden="true">
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="h-12 animate-pulse rounded-xl bg-muted/40" />
-      <div className="mx-auto h-12 w-56 animate-pulse rounded-full bg-primary/20" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="h-12 rounded-xl" />
+      <Skeleton className="mx-auto h-12 w-56 rounded-full" />
+    </div>
+  );
+}
+
+function SectionSkeleton({ cards = 3 }: { cards?: number }) {
+  return (
+    <div className="mx-auto max-w-6xl py-10">
+      <Skeleton className="h-10 w-64 mb-14" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {Array.from({ length: cards }).map((_, i) => (
+          <div key={i} className="glass-panel rounded-2xl p-8 space-y-4">
+            <Skeleton className="h-3 w-12" />
+            <Skeleton className="h-6 w-3/4" />
+            <div className="space-y-2">
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-5/6" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StatSkeleton() {
+  return (
+    <div className="mx-auto max-w-6xl py-10">
+      <Skeleton className="h-10 w-80 mx-auto mb-16" />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="glass-panel rounded-2xl p-8 space-y-4">
+            <Skeleton className="h-12 w-20" />
+            <Skeleton className="h-4 w-full" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -323,6 +359,7 @@ function DeferredLeadForm() {
     </div>
   );
 }
+
 
 function Index() {
   const [modalType, setModalType] = useState<MentoriaType | null>(null);
