@@ -508,7 +508,11 @@ function Index() {
         </DeferredSection>
 
         {/* Soluções e Mentorias */}
-        <section id="prisma" className="px-6 py-28 relative overflow-hidden content-defer">
+        <DeferredSection 
+          id="prisma" 
+          className="px-6 py-28 relative overflow-hidden content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -656,11 +660,15 @@ function Index() {
               </article>
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
 
         {/* Método */}
-        <section id="metodo" className="px-6 py-28 content-defer">
+        <DeferredSection 
+          id="metodo" 
+          className="px-6 py-28 content-defer"
+          fallback={<SectionSkeleton />}
+        >
           <div className="mx-auto max-w-6xl">
             <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
               O Método NERVVUS
@@ -694,10 +702,13 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* FAQ */}
-        <section className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5 content-defer">
+        <DeferredSection 
+          className="px-6 py-28 bg-[radial-gradient(circle_at_bottom,var(--primary-foreground)_0%,transparent_50%)]/5 content-defer"
+          fallback={<FaqSkeleton />}
+        >
           <div className="mx-auto max-w-3xl">
             <div className="mb-12 text-center">
               <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
@@ -725,10 +736,14 @@ function Index() {
               ))}
             </Accordion>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* O Fundador */}
-        <section id="fundador" className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28 content-defer">
+        <DeferredSection 
+          id="fundador" 
+          className="relative overflow-hidden bg-[#0B0B0B] px-6 py-28 content-defer"
+          fallback={<FounderSkeleton />}
+        >
           {/* Cyber Grid Background */}
           <div className="absolute inset-0 opacity-[0.03]" 
                style={{ backgroundImage: 'linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
