@@ -664,6 +664,8 @@ function Index() {
                   <img
                     src={founderAsset.url}
                     alt="Geovane Carvalho"
+                    width={800}
+                    height={1000}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
