@@ -831,10 +831,11 @@ function Index() {
                   </button>
                 </div>
 
+                </div>
               </div>
             </div>
           </div>
-        </section>
+        </DeferredSection>
 
         {/* Depoimentos */}
         <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5 content-defer">
