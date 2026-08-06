@@ -16,7 +16,7 @@ const prefetchLeadModal = () => {
     void import("@/components/LeadModal");
 };
 import { Skeleton } from "@/components/ui/skeleton";
-const DeferredSection = ({ children, fallback, className }) => {
+const DeferredSection = ({ children, fallback, className, id }) => {
     const [shouldRender, setShouldRender] = useState(false);
     const ref = useRef(null);
     useEffect(() => {
@@ -218,6 +218,28 @@ function StatSkeleton() {
             <Skeleton className="h-12 w-20"/>
             <Skeleton className="h-4 w-full"/>
           </div>))}
+      </div>
+    </div>);
+}
+function FaqSkeleton() {
+    return (<div className="mx-auto max-w-3xl py-10 space-y-4">
+      <Skeleton className="h-10 w-64 mx-auto mb-12"/>
+      {Array.from({ length: 3 }).map((_, i) => (<Skeleton key={i} className="h-20 w-full rounded-2xl"/>))}
+    </div>);
+}
+function FounderSkeleton() {
+    return (<div className="mx-auto max-w-6xl py-10">
+      <div className="grid gap-16 lg:grid-cols-2">
+        <Skeleton className="aspect-[4/5] w-full rounded-2xl"/>
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-48"/>
+          <Skeleton className="h-16 w-3/4"/>
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-full"/>
+            <Skeleton className="h-4 w-full"/>
+            <Skeleton className="h-4 w-5/6"/>
+          </div>
+        </div>
       </div>
     </div>);
 }
@@ -599,8 +621,6 @@ function Index() {
                     Solicitar Sessão de Mapeamento com Geovane Carvalho →
                   </button>
                 </div>
-
-                </div>
               </div>
             </div>
           </div>
@@ -660,8 +680,8 @@ function Index() {
           </div>
         </section>
       </main>
-        ,
-            <footer className="border-t border-border/60 px-6 py-10">
+
+      <footer className="border-t border-border/60 px-6 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <span className="font-display tracking-[0.3em] text-foreground">
             NERVVUS
@@ -679,8 +699,6 @@ function Index() {
           </div>
           <span>© {new Date().getFullYear()} NERVVUS. Todos os direitos reservados.</span>
         </div>
-      </footer>);
-    div >
-    ;
-    ;
+      </footer>
+    </div>);
 }
