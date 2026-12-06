@@ -33,10 +33,10 @@ export const Route = createFileRoute("/gerir/$token")({
   component: ManageBookingPage,
 });
 
-const TIME_ZONE = "Europe/Lisbon";
+const TIME_ZONE = "America/Sao_Paulo";
 
 function formatSlot(iso: string) {
-  return new Intl.DateTimeFormat("pt-PT", {
+  return new Intl.DateTimeFormat("pt-BR", {
     timeZone: TIME_ZONE,
     weekday: "long",
     day: "2-digit",
@@ -91,7 +91,7 @@ function ManageBookingPage() {
       rescheduleFn({ data: { token, start: slot.start, end: slot.end } }),
     onSuccess: (res) => {
       toast.success("Agendamento atualizado", {
-        description: `Novo horário: ${formatSlot(res.start)}. Enviámos um novo convite para o seu e-mail.`,
+        description: `Novo horário: ${formatSlot(res.start)}. Enviamos um novo convite para o seu e-mail.`,
       });
       setMode("view");
       queryClient.invalidateQueries({ queryKey: ["booking", token] });
@@ -235,11 +235,11 @@ function ManageBookingPage() {
                 min
               </h1>
               <p className="mt-2 text-xs text-muted-foreground">
-                Horários em {TIME_ZONE}, sincronizados com a agenda real.
+                Horários de Brasília, sincronizados com a agenda real.
               </p>
 
               {slotsQuery.isPending && (
-                <p className="mt-6 text-sm text-muted-foreground">A ler disponibilidade…</p>
+                <p className="mt-6 text-sm text-muted-foreground">Carregando horários…</p>
               )}
               {slotsQuery.isError && (
                 <p className="mt-6 text-sm text-destructive">
@@ -248,7 +248,7 @@ function ManageBookingPage() {
               )}
               {slotsQuery.isSuccess && slotsQuery.data.slots.length === 0 && (
                 <p className="mt-6 text-sm text-muted-foreground">
-                  Sem horários disponíveis nos próximos dias. Entraremos em contacto.
+                  Sem horários disponíveis nos próximos dias. Entraremos em contato.
                 </p>
               )}
 

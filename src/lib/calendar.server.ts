@@ -1,7 +1,7 @@
 // Server-only helpers for the NERVVUS diagnostic scheduling (Google Calendar via gateway).
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_calendar/calendar/v3";
 
-export const TIME_ZONE = "Europe/Lisbon";
+export const TIME_ZONE = "America/Sao_Paulo";
 export const SLOT_MINUTES = 45;
 const SLOT_HOURS = [10, 11, 14, 15, 16];
 const DAYS_AHEAD = 14;

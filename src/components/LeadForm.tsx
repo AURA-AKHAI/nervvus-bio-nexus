@@ -44,6 +44,41 @@ const defaultCampos: {
 
 type Slot = { start: string; end: string };
 
+const WHATSAPP_NUMBER = "5561998068497";
+
+/** Builds a WhatsApp link carrying the application data, used as a fallback
+ *  whenever the lead cannot be saved or the calendar is unavailable. */
+function leadWhatsAppUrl(data: Partial<LeadInput> | null, type?: string) {
+  const d = data ?? {};
+  const linhas = [
+    `Olá, Geovane! Vim pelo site da NERVVUS e quero aplicar${type ? ` para a ${type === "HELIX" ? "Mentoria HÉLIX" : type === "VECTIS" ? "Trilha VECTIS" : "Mentoria PRISMA"}` : ""}.`,
+    d.nome && `• Nome: ${d.nome}`,
+    d.cargo && `• Cargo: ${d.cargo}`,
+    d.empresa && `• Empresa: ${d.empresa}`,
+    d.email && `• E-mail: ${d.email}`,
+    d.telefone && `• Telefone: ${d.telefone}`,
+    d.faturamento && `• Faturamento: ${d.faturamento}`,
+    d.mensagem && `• Contexto: ${d.mensagem}`,
+  ].filter(Boolean);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(linhas.join("\n"))}`;
+}
+
+function WhatsAppFallback({ href, text }: { href: string; text: string }) {
+  return (
+    <div className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-5 text-left">
+      <p className="text-sm text-foreground/90">{text}</p>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="neon-glow bg-primary text-primary-foreground mt-4 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02]"
+      >
+        Enviar minha aplicação pelo WhatsApp →
+      </a>
+    </div>
+  );
+}
+
 interface LeadFormProps {
   type?: "PRISMA" | "VECTIS" | "HELIX";
   customQuestions?: { name: string; label: string; placeholder: string; type?: string }[];
@@ -58,6 +93,8 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     {},
   );
   const [leadId, setLeadId] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState<LeadInput | null>(null);
+  const [sendFailed, setSendFailed] = useState(false);
   const [confirmed, setConfirmed] = useState<{
     start: string;
     url: string;
@@ -80,13 +117,15 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     onSuccess: (res) => {
       setErrors({});
       setLeadId(res.leadId);
-      toast.success("Perfil registado", {
+      toast.success("Perfil registrado", {
         description: "Escolha agora o horário do seu diagnóstico.",
       });
     },
     onError: () => {
-      toast.error("Não foi possível enviar", {
-        description: "Tente novamente em alguns instantes.",
+      // Never lose a lead: hand the application over to WhatsApp.
+      setSendFailed(true);
+      toast("Vamos concluir pelo WhatsApp", {
+        description: "Os seus dados já vão preenchidos na mensagem.",
       });
     },
   });
@@ -99,7 +138,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       setConfirmed({ start: res.start, url: res.url, manageUrl });
       setValues(empty);
       toast.success("Diagnóstico agendado", {
-        description: "Enviámos o convite oficial do Google Agenda para o seu e-mail.",
+        description: "Enviamos o convite oficial do Google Agenda para o seu e-mail.",
       });
     },
     onError: () => {
@@ -109,10 +148,10 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     },
   });
 
-  const timeZone = slotsQuery.data?.timeZone ?? "Europe/Lisbon";
+  const timeZone = slotsQuery.data?.timeZone ?? "America/Sao_Paulo";
 
   function formatSlot(iso: string) {
-    return new Intl.DateTimeFormat("pt-PT", {
+    return new Intl.DateTimeFormat("pt-BR", {
       timeZone,
       weekday: "short",
       day: "2-digit",
@@ -150,6 +189,8 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       toast.error("Verifique os campos destacados.");
       return;
     }
+    setSubmitted(parsed.data);
+    setSendFailed(false);
     mutation.mutate(parsed.data);
   }
 
@@ -301,21 +342,28 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
           {slotsQuery.data?.durationMinutes ?? 45} min
         </h3>
         <p className="mt-2 text-xs text-muted-foreground">
-          Horários em {timeZone}, sincronizados com a agenda real.
+          Horários de Brasília, sincronizados com a agenda real.
         </p>
 
         {slotsQuery.isPending && (
-          <p className="mt-6 text-sm text-muted-foreground">A ler disponibilidade…</p>
+          <p className="mt-6 text-sm text-muted-foreground">Carregando horários…</p>
         )}
-        {slotsQuery.isError && (
-          <p className="mt-6 text-sm text-destructive">
-            Não foi possível ler o calendário. Tente novamente em instantes.
-          </p>
+        {(slotsQuery.isError || bookMutation.isError) && (
+          <WhatsAppFallback
+            href={leadWhatsAppUrl(submitted, type)}
+            text="A agenda online está indisponível agora. Envie a sua aplicação pelo WhatsApp e o Geovane confirma o melhor horário com você."
+          />
         )}
         {slotsQuery.isSuccess && slots.length === 0 && (
           <p className="mt-6 text-sm text-muted-foreground">
-            Sem horários disponíveis nos próximos dias. Entraremos em contacto.
+            Sem horários disponíveis nos próximos dias. Entraremos em contato.
           </p>
+        )}
+        {slotsQuery.isSuccess && slots.length === 0 && (
+          <WhatsAppFallback
+            href={leadWhatsAppUrl(submitted, type)}
+            text="Quer agilizar? Fale direto com o Geovane pelo WhatsApp."
+          />
         )}
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -410,6 +458,13 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
           )}
         </div>
       </div>
+
+      {sendFailed && (
+        <WhatsAppFallback
+          href={leadWhatsAppUrl(submitted, type)}
+          text="Não conseguimos registrar a sua aplicação pelo site agora. Toque abaixo para enviá-la pelo WhatsApp: os seus dados já vão preenchidos."
+        />
+      )}
 
       <button
         type="submit"
