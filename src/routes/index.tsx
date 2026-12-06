@@ -24,6 +24,13 @@ const LeadForm = lazy(() =>
   import("@/components/LeadForm").then((m) => ({ default: m.LeadForm })),
 );
 
+const NervousDiagnostic = lazy(() =>
+  import("@/components/NervousDiagnostic").then((m) => ({ default: m.NervousDiagnostic })),
+);
+const BreathingProtocol = lazy(() =>
+  import("@/components/BreathingProtocol").then((m) => ({ default: m.BreathingProtocol })),
+);
+
 /** Warms the modal/form chunk on hover intent so opening feels instant. */
 const prefetchLeadModal = () => {
   void import("@/components/LeadModal");
@@ -108,6 +115,7 @@ export const Route = createFileRoute("/")({
 });
 
 const navLinks = [
+  { label: "Diagnóstico", href: "#diagnostico" },
   { label: "Metodologia", href: "#metodo" },
   { label: "Soluções (Prisma)", href: "#prisma" },
   { label: "O Fundador", href: "#fundador" },
@@ -523,8 +531,8 @@ function Index() {
               <span className="hidden text-primary/40 sm:inline">·</span>
               <span>Resposta em até 24h</span>
               <span className="hidden text-primary/40 sm:inline">·</span>
-              <a href="#metodo" className="underline-offset-4 transition-colors hover:text-primary hover:underline">
-                Conhecer o método
+              <a href="#diagnostico" className="text-primary/90 underline-offset-4 transition-colors hover:text-primary hover:underline">
+                Faça o diagnóstico gratuito ↓
               </a>
             </p>
           </div>
@@ -557,6 +565,32 @@ function Index() {
                 </article>
               ))}
             </div>
+          </div>
+        </DeferredSection>
+
+        {/* Diagnóstico interativo */}
+        <DeferredSection
+          id="diagnostico"
+          className="relative px-6 py-28"
+          fallback={<SectionSkeleton cards={2} />}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_60%)]" />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="mb-12 max-w-2xl">
+              <span className="inline-block rounded-full border border-primary/30 px-3 py-1 text-[10px] tracking-[0.25em] text-primary uppercase">
+                Diagnóstico gratuito · 90 segundos
+              </span>
+              <h2 className="font-display mt-5 text-3xl font-bold tracking-tight md:text-4xl">
+                Qual é a carga real do seu sistema nervoso?
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Responda 8 perguntas e veja, em tempo real, como a pressão está aparecendo no seu
+                sono, na sua reatividade, na sua clareza e na sua energia.
+              </p>
+            </div>
+            <Suspense fallback={<SectionSkeleton cards={2} />}>
+              <NervousDiagnostic />
+            </Suspense>
           </div>
         </DeferredSection>
 
@@ -786,6 +820,20 @@ function Index() {
                 </article>
               ))}
             </div>
+          </div>
+        </DeferredSection>
+
+        {/* Protocolo de 1 minuto */}
+        <DeferredSection
+          id="protocolo"
+          className="relative overflow-hidden px-6 py-28"
+          fallback={<SectionSkeleton cards={2} />}
+        >
+          <div className="pointer-events-none absolute -left-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-primary/5 blur-[120px]" />
+          <div className="relative mx-auto max-w-6xl">
+            <Suspense fallback={<SectionSkeleton cards={2} />}>
+              <BreathingProtocol />
+            </Suspense>
           </div>
         </DeferredSection>
 
