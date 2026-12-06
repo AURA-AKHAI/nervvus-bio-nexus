@@ -32,7 +32,7 @@ const defaultCampos: {
     type: "email",
     placeholder: "nome@empresa.com",
   },
-  { name: "telefone", label: "Telefone / WhatsApp", placeholder: "+351 900 000 000" },
+  { name: "telefone", label: "Telefone / WhatsApp", placeholder: "(61) 99999-9999" },
   { name: "empresa", label: "Empresa", placeholder: "Nome da organização" },
   { name: "cargo", label: "Cargo", placeholder: "CEO, Fundador, C-Level" },
   {
@@ -334,7 +334,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
 
         {bookMutation.isPending && (
           <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-            A criar o evento no calendário…
+            Criando o evento na agenda…
           </p>
         )}
       </div>
@@ -417,11 +417,22 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
         className="neon-glow bg-primary text-primary-foreground mt-9 w-full rounded-full px-9 py-4 text-sm font-semibold transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {mutation.isPending
-          ? "A registar perfil…"
+          ? "Registrando perfil…"
           : ctaLabel || "Ver horários disponíveis"}
       </button>
       <p className="mt-5 text-center text-xs tracking-wide text-muted-foreground">
         Acesso mediante análise de perfil executivo.
+      </p>
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        Prefere conversar antes?{" "}
+        <a
+          href="https://wa.me/5561998068497?text=Ol%C3%A1%2C%20Geovane!%20Vim%20pelo%20site%20da%20NERVVUS%20e%20prefiro%20conversar%20antes%20de%20aplicar."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Chame no WhatsApp
+        </a>
       </p>
     </form>
   );

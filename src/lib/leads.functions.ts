@@ -28,7 +28,7 @@ export const submitLead = createServerFn({ method: "POST" })
 
     if (error || !inserted) {
       console.error("[leads] insert failed", error?.message);
-      throw new Error("Não foi possível registar a sua aplicação.");
+      throw new Error("Não foi possível registrar a sua aplicação.");
     }
 
     return { ok: true as const, leadId: inserted.id };

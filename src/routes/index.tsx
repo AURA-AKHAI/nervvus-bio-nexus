@@ -5,7 +5,8 @@ import heroWebpSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=webp
 import heroJpgSrcset from "@/assets/hero-neural.jpg?w=768;1280;1920&format=jpeg&as=srcset";
 import heroFallback from "@/assets/hero-neural.jpg?w=1280&format=jpeg";
 import { heroLqip } from "@/lib/hero-lqip";
-import founderAsset from "@/assets/founder-geovane.webp.asset.json";
+import founderWebpSrcset from "@/assets/founder-geovane.jpg?w=480;800;1200&format=webp&as=srcset";
+import founderFallback from "@/assets/founder-geovane.jpg?w=800&format=jpeg";
 import type { MentoriaType } from "@/components/LeadModal";
 import {
   Accordion,
@@ -112,6 +113,45 @@ const navLinks = [
   { label: "O Fundador", href: "#fundador" },
 ];
 
+const WHATSAPP_NUMBER = "5561998068497";
+
+const waMsgs = {
+  geral:
+    "Olá, Geovane! Vim pelo site da NERVVUS e quero entender como a metodologia pode me ajudar.",
+  PRISMA: "Olá, Geovane! Vim pelo site e tenho interesse na Mentoria PRISMA.",
+  VECTIS: "Olá, Geovane! Vim pelo site e tenho interesse na Trilha VECTIS.",
+  HELIX:
+    "Olá, Geovane! Vim pelo site e quero uma proposta da Mentoria HÉLIX para a minha empresa.",
+  fundador:
+    "Olá, Geovane! Vim pelo site e gostaria de agendar uma Sessão de Mapeamento com você.",
+} as const;
+
+const waLink = (key: keyof typeof waMsgs) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsgs[key])}`;
+
+function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
+
+/** "ou fale direto no WhatsApp" link shown under each mentoria CTA. */
+function WaInline({ msg }: { msg: keyof typeof waMsgs }) {
+  return (
+    <a
+      href={waLink(msg)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 inline-flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+    >
+      <WhatsAppIcon className="h-3.5 w-3.5" />
+      ou fale direto no WhatsApp →
+    </a>
+  );
+}
+
 const problemas = [
   {
     titulo: "Frequência Cardíaca x Tom Vagal",
@@ -120,7 +160,7 @@ const problemas = [
     indice: "01",
   },
   {
-    titulo: "Visão de Visor x Visão Panorâmica",
+    titulo: "Visão de Túnel x Visão Panorâmica",
     texto:
       "Como o estado de alerta constante reduz a sua capacidade estratégica.",
     indice: "02",
@@ -188,27 +228,6 @@ const estatisticas = [
   {
     valor: "100%",
     descricao: "Foco em decisões de alto impacto com presença e clareza noética.",
-  },
-];
-
-const depoimentos = [
-  {
-    nome: "Ricardo Schmidt",
-    cargo: "CEO & Founder",
-    empresa: "Apex Logistics",
-    texto: "A mentoria PRISMA mudou completamente minha relação com o estresse reativo. Hoje tomo decisões multimilionárias com uma clareza que eu não sabia ser biologicamente possível.",
-  },
-  {
-    nome: "Helena Viana",
-    cargo: "COO",
-    empresa: "TechFlow Systems",
-    texto: "Eu acreditava que o colapso era o preço do crescimento. O Método NERVVUS me mostrou que a minha biologia é o meu maior ativo estratégico, não um obstáculo.",
-  },
-  {
-    nome: "Marcus Thorne",
-    cargo: "Managing Director",
-    empresa: "Global Equity Partners",
-    texto: "Protocolos cirúrgicos e pragmáticos. Diferente de tudo o que existe no mercado de coaching executivo. Foco total em regulação e soberania neural.",
   },
 ];
 
@@ -429,12 +448,23 @@ function Index() {
               </a>
             ))}
           </div>
-          <a
-            href="#aplicacao"
-            className="rounded-full border border-primary/40 px-4 py-2 text-[11px] font-medium tracking-wider text-primary transition-all hover:bg-primary/10 hover:shadow-[0_0_24px_-4px_var(--primary)]"
-          >
-            Solicitar Aplicação
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={waLink("geral")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Falar no WhatsApp"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-primary/30 text-primary transition-all hover:bg-primary/10 hover:shadow-[0_0_24px_-4px_var(--primary)] sm:inline-flex"
+            >
+              <WhatsAppIcon />
+            </a>
+            <a
+              href="#aplicacao"
+              className="rounded-full border border-primary/40 px-4 py-2 text-[11px] font-medium tracking-wider text-primary transition-all hover:bg-primary/10 hover:shadow-[0_0_24px_-4px_var(--primary)]"
+            >
+              Solicitar Aplicação
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -468,17 +498,35 @@ function Index() {
             >
               <a
                 href="#aplicacao"
-                className="neon-glow bg-primary text-primary-foreground rounded-full px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
+                className="neon-glow bg-primary text-primary-foreground w-full rounded-full px-8 py-4 text-sm font-semibold transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
               >
-                Iniciar Aplicação Seleta →
+                Agendar Sessão de Mapeamento →
               </a>
               <a
-                href="#metodo"
-                className="glass-panel rounded-full px-7 py-3.5 text-sm font-medium transition-colors hover:border-primary/50"
+                href={waLink("geral")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-medium transition-all hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
               >
-                Conhecer o Método
+                <WhatsAppIcon />
+                Falar no WhatsApp
               </a>
             </div>
+            <p
+              className="hero-enter mt-6 flex flex-col items-center justify-center gap-x-3 gap-y-1.5 text-[11px] tracking-[0.18em] text-muted-foreground uppercase sm:flex-row"
+              style={{ animationDelay: "480ms" }}
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                Vagas limitadas por ciclo
+              </span>
+              <span className="hidden text-primary/40 sm:inline">·</span>
+              <span>Resposta em até 24h</span>
+              <span className="hidden text-primary/40 sm:inline">·</span>
+              <a href="#metodo" className="underline-offset-4 transition-colors hover:text-primary hover:underline">
+                Conhecer o método
+              </a>
+            </p>
           </div>
         </section>
 
@@ -570,7 +618,7 @@ function Index() {
                   Mentoria PRISMA
                 </h3>
                 <p className="mt-2 text-primary/80 font-medium italic text-sm">
-                  "A Decomposição e Organização da Luz Porta do Líder."
+                  "A Decomposição e Organização da Luz do Líder."
                 </p>
                 
                 <p className="mt-6 text-sm leading-relaxed text-muted-foreground flex-grow">
@@ -599,6 +647,7 @@ function Index() {
                 >
                   Aplicar para Mentoria PRISMA →
                 </button>
+                <WaInline msg="PRISMA" />
 
               </article>
 
@@ -646,6 +695,7 @@ function Index() {
                 >
                   Selecionar Trilha VECTIS →
                 </button>
+                <WaInline msg="VECTIS" />
 
               </article>
 
@@ -690,6 +740,7 @@ function Index() {
                 >
                   Solicitar Proposta HÉLIX →
                 </button>
+                <WaInline msg="HELIX" />
 
               </article>
             </div>
@@ -788,18 +839,28 @@ function Index() {
               <div className="reveal relative group">
                 <div className="absolute -inset-4 bg-primary/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#1F1F1F] bg-zinc-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
-                  <img
-                    src={founderAsset.url}
-                    alt="Geovane Carvalho"
-                    width={800}
-                    height={1000}
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                    className="h-full w-full object-cover grayscale brightness-90 transition-all duration-700 group-hover:grayscale-0 group-hover:brightness-100"
-                  />
-                  <div className="absolute inset-0 border border-primary/10 group-hover:border-primary/30 transition-colors" />
+                  <picture>
+                    <source type="image/webp" srcSet={founderWebpSrcset} sizes="(min-width: 1024px) 560px, 100vw" />
+                    <img
+                      src={founderFallback}
+                      alt="Geovane Carvalho, fundador da NERVVUS"
+                      width={800}
+                      height={993}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </picture>
+                  {/* Integra a foto de fundo claro ao tema escuro */}
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_45%,rgba(11,11,11,0.55)_100%)]" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-black/60 px-3 py-1.5 text-[10px] tracking-[0.25em] text-primary uppercase backdrop-blur">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                      Fundador · NERVVUS
+                    </span>
+                  </div>
+                  <div className="absolute inset-0 rounded-2xl border border-primary/10 group-hover:border-primary/30 transition-colors" />
                 </div>
                 {/* Glow biomórfico atrás */}
                 <div className="absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-primary/10 blur-[100px]" />
@@ -808,7 +869,7 @@ function Index() {
               {/* Coluna Direita: Conteúdo */}
               <div className="reveal space-y-8">
                 <div>
-                  <span className="font-display text-[10px] tracking-[0.4em] text-primary uppercase border border-primary/30 px-3 py-1 rounded-full">
+                  <span className="font-display inline-block text-[10px] tracking-[0.2em] text-primary uppercase border border-primary/30 px-3 py-1 rounded-full md:tracking-[0.4em]">
                     [ FUNDADOR & ESTRATEGISTA-CHEFE ]
                   </span>
                   <h2 className="font-display mt-6 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
@@ -854,67 +915,29 @@ function Index() {
                   ))}
                 </div>
 
-                <div className="pt-4">
+                <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center">
+                  <a
+                    href={waLink("fundador")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neon-glow bg-primary text-primary-foreground inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-semibold transition-transform hover:scale-[1.03]"
+                  >
+                    <WhatsAppIcon />
+                    Conversar com o Geovane
+                  </a>
                   <button
                     onClick={() => setModalType("PRISMA")}
                     onMouseEnter={prefetchLeadModal}
                     onFocus={prefetchLeadModal}
-                    className="glass-panel inline-flex items-center gap-2 border-primary/30 px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
+                    className="glass-panel inline-flex items-center justify-center gap-2 rounded-full border-primary/30 px-7 py-4 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
                   >
-                    Solicitar Sessão de Mapeamento com Geovane Carvalho →
+                    Solicitar Sessão de Mapeamento →
                   </button>
                 </div>
               </div>
             </div>
           </div>
         </DeferredSection>
-
-        {/* Depoimentos */}
-        <section className="px-6 py-28 relative overflow-hidden bg-[radial-gradient(circle_at_top,var(--primary-foreground)_0%,transparent_40%)]/5 content-defer">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-16 text-center">
-              <h2 className="reveal font-display text-3xl font-bold tracking-tight md:text-4xl">
-                Soberania Biológica na Prática
-              </h2>
-              <p className="reveal mt-4 text-base text-muted-foreground">
-                O que líderes de alta cúpula dizem sobre a reprogramação do sistema nervoso.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {depoimentos.map((dep, i) => (
-                <article
-                  key={i}
-                  className="reveal glass-panel flex flex-col justify-between rounded-2xl p-8 transition-all hover:border-primary/30"
-                >
-                  <div>
-                    <div className="flex gap-1 mb-6">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <svg key={s} className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-sm leading-relaxed text-foreground/90 italic mb-8">
-                      "{dep.texto}"
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center font-display text-xs font-bold text-primary">
-                      {dep.nome.split(' ').map(n => n[0]).join('')}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-foreground">{dep.nome}</h4>
-                      <p className="text-[11px] text-muted-foreground uppercase tracking-wider">
-                        {dep.cargo} @ {dep.empresa}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Aplicação */}
         <section id="aplicacao" className="px-6 py-28 content-defer">
@@ -944,6 +967,14 @@ function Index() {
               Termos de Uso
             </a>
             <a
+              href={waLink("geral")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary"
+            >
+              WhatsApp (61) 99806-8497
+            </a>
+            <a
               href="mailto:executivo@nervvus.com"
               className="transition-colors hover:text-primary"
             >
@@ -953,6 +984,45 @@ function Index() {
           <span>© {new Date().getFullYear()} NERVVUS. Todos os direitos reservados.</span>
         </div>
       </footer>
+
+      {/* WhatsApp flutuante (desktop/tablet) */}
+      <a
+        href={waLink("geral")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Fale com o Geovane no WhatsApp"
+        className="group fixed right-6 bottom-6 z-50 hidden items-center gap-3 md:flex"
+      >
+        <span className="glass-panel pointer-events-none translate-x-2 rounded-full px-4 py-2 text-xs font-medium text-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+          Fale com o Geovane
+        </span>
+        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_32px_-6px_var(--primary)] transition-transform group-hover:scale-110">
+          <span className="absolute inset-0 animate-ping rounded-full bg-primary/30 [animation-duration:2.4s]" />
+          <WhatsAppIcon className="relative h-6 w-6" />
+        </span>
+      </a>
+
+      {/* Barra fixa de ação (mobile) */}
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-primary/15 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+        <div className="flex gap-3">
+          <a
+            href="#aplicacao"
+            className="neon-glow bg-primary text-primary-foreground flex-1 rounded-full px-4 py-3 text-center text-sm font-semibold"
+          >
+            Aplicar
+          </a>
+          <a
+            href={waLink("geral")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel inline-flex flex-1 items-center justify-center gap-2 rounded-full border-primary/30 px-4 py-3 text-sm font-semibold text-primary"
+          >
+            <WhatsAppIcon />
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div className="h-20 md:hidden" aria-hidden="true" />
     </div>
   );
 }
