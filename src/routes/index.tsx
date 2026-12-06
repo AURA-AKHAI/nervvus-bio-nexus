@@ -30,6 +30,9 @@ const NervousDiagnostic = lazy(() =>
 const BreathingProtocol = lazy(() =>
   import("@/components/BreathingProtocol").then((m) => ({ default: m.BreathingProtocol })),
 );
+const BookingCalendar = lazy(() =>
+  import("@/components/BookingCalendar").then((m) => ({ default: m.BookingCalendar })),
+);
 
 /** Warms the modal/form chunk on hover intent so opening feels instant. */
 const prefetchLeadModal = () => {
@@ -119,6 +122,7 @@ const navLinks = [
   { label: "Metodologia", href: "#metodo" },
   { label: "Soluções (Prisma)", href: "#prisma" },
   { label: "O Fundador", href: "#fundador" },
+  { label: "Agenda", href: "#agenda" },
 ];
 
 const WHATSAPP_NUMBER = "5561998068497";
@@ -505,7 +509,7 @@ function Index() {
               style={{ animationDelay: "360ms" }}
             >
               <a
-                href="#aplicacao"
+                href="#agenda"
                 className="neon-glow bg-primary text-primary-foreground w-full rounded-full px-8 py-4 text-sm font-semibold transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
               >
                 Agendar Sessão de Mapeamento →
@@ -973,17 +977,29 @@ function Index() {
                     <WhatsAppIcon />
                     Conversar com o Geovane
                   </a>
-                  <button
-                    onClick={() => setModalType("PRISMA")}
-                    onMouseEnter={prefetchLeadModal}
-                    onFocus={prefetchLeadModal}
+                  <a
+                    href="#agenda"
                     className="glass-panel inline-flex items-center justify-center gap-2 rounded-full border-primary/30 px-7 py-4 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/60"
                   >
-                    Solicitar Sessão de Mapeamento →
-                  </button>
+                    Escolher um horário na agenda →
+                  </a>
                 </div>
               </div>
             </div>
+          </div>
+        </DeferredSection>
+
+        {/* Agenda (Google Agenda incorporada) */}
+        <DeferredSection
+          id="agenda"
+          className="relative overflow-hidden px-6 py-28"
+          fallback={<SectionSkeleton cards={2} />}
+        >
+          <div className="pointer-events-none absolute -right-40 top-1/3 h-[480px] w-[480px] rounded-full bg-primary/5 blur-[120px]" />
+          <div className="relative mx-auto max-w-6xl">
+            <Suspense fallback={<SectionSkeleton cards={2} />}>
+              <BookingCalendar />
+            </Suspense>
           </div>
         </DeferredSection>
 
@@ -1054,10 +1070,10 @@ function Index() {
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-primary/15 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
         <div className="flex gap-3">
           <a
-            href="#aplicacao"
+            href="#agenda"
             className="neon-glow bg-primary text-primary-foreground flex-1 rounded-full px-4 py-3 text-center text-sm font-semibold"
           >
-            Aplicar
+            Agendar
           </a>
           <a
             href={waLink("geral")}

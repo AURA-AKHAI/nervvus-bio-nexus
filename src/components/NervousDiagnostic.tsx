@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BOOKING_URL } from "@/lib/booking";
 
 const WHATSAPP_NUMBER = "5561998068497";
 
@@ -376,6 +377,14 @@ export function NervousDiagnostic() {
                 Refazer
               </button>
             </div>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 block text-center text-xs font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+            >
+              Ou agende direto a sua Sessão de Mapeamento na agenda →
+            </a>
           </div>
         )}
       </div>

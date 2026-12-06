@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { BOOKING_URL } from "@/lib/booking";
 import { submitLead } from "@/lib/leads.functions";
 import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
@@ -237,7 +238,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
         </h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
           É só tocar em enviar na conversa. O Geovane analisa o seu perfil e responde
-          em até 24h para combinar o melhor horário.
+          em até 24h. Se quiser, já garanta o seu horário na agenda.
         </p>
         <a
           href={leadWhatsAppUrl(submitted, type, customQuestions)}
@@ -246,6 +247,14 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
           className="neon-glow bg-primary text-primary-foreground mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02] sm:w-auto"
         >
           O WhatsApp não abriu? Toque aqui →
+        </a>
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="glass-panel mt-3 inline-flex w-full items-center justify-center rounded-full border-primary/30 px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:border-primary/60 hover:bg-primary/5 sm:ml-3 sm:w-auto"
+        >
+          Escolher meu horário agora →
         </a>
         <button
           type="button"
