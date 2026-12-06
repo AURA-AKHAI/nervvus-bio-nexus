@@ -46,10 +46,28 @@ type Slot = { start: string; end: string };
 
 const WHATSAPP_NUMBER = "5561998068497";
 
+/**
+ * Hostinger não tem as chaves do Lovable Cloud (SUPABASE_SERVICE_ROLE_KEY,
+ * LOVABLE_API_KEY), então salvar o lead e ler a agenda falham fora do Lovable.
+ * Com isto ligado, o formulário envia a aplicação direto pelo WhatsApp.
+ * Para voltar ao fluxo com banco de dados + agenda, troque para false.
+ */
+const DIRECT_WHATSAPP = true;
+
 /** Builds a WhatsApp link carrying the application data, used as a fallback
  *  whenever the lead cannot be saved or the calendar is unavailable. */
-function leadWhatsAppUrl(data: Partial<LeadInput> | null, type?: string) {
+function leadWhatsAppUrl(
+  data: Partial<LeadInput> | null,
+  type?: string,
+  questions?: { name: string; label: string }[],
+) {
   const d = data ?? {};
+  const extras = (questions ?? [])
+    .map((q) => {
+      const answer = d.custom_fields?.[q.name];
+      return answer ? `• ${q.label} ${answer}` : null;
+    })
+    .filter(Boolean);
   const linhas = [
     `Olá, Geovane! Vim pelo site da NERVVUS e quero aplicar${type ? ` para a ${type === "HELIX" ? "Mentoria HÉLIX" : type === "VECTIS" ? "Trilha VECTIS" : "Mentoria PRISMA"}` : ""}.`,
     d.nome && `• Nome: ${d.nome}`,
@@ -59,6 +77,7 @@ function leadWhatsAppUrl(data: Partial<LeadInput> | null, type?: string) {
     d.telefone && `• Telefone: ${d.telefone}`,
     d.faturamento && `• Faturamento: ${d.faturamento}`,
     d.mensagem && `• Contexto: ${d.mensagem}`,
+    ...extras,
   ].filter(Boolean);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(linhas.join("\n"))}`;
 }
@@ -95,6 +114,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
   const [leadId, setLeadId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<LeadInput | null>(null);
   const [sendFailed, setSendFailed] = useState(false);
+  const [sentToWhatsApp, setSentToWhatsApp] = useState(false);
   const [confirmed, setConfirmed] = useState<{
     start: string;
     url: string;
@@ -191,9 +211,52 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
     }
     setSubmitted(parsed.data);
     setSendFailed(false);
+    if (DIRECT_WHATSAPP) {
+      const url = leadWhatsAppUrl(parsed.data, type, customQuestions);
+      // Opened inside the submit handler (a user gesture), so it is not
+      // treated as a popup; fall back to same-tab navigation if blocked.
+      const win = window.open(url, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = url;
+      setSentToWhatsApp(true);
+      onSuccess?.();
+      return;
+    }
     mutation.mutate(parsed.data);
   }
 
+
+  if (sentToWhatsApp) {
+    return (
+      <div className="glass-panel mt-10 rounded-2xl border border-primary/30 p-8 text-center">
+        <p className="text-[10px] tracking-[0.22em] text-primary uppercase">
+          Aplicação pronta
+        </p>
+        <h3 className="font-display mt-3 text-xl font-semibold text-foreground">
+          Abrimos o WhatsApp com os seus dados
+        </h3>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+          É só tocar em enviar na conversa. O Geovane analisa o seu perfil e responde
+          em até 24h para combinar o melhor horário.
+        </p>
+        <a
+          href={leadWhatsAppUrl(submitted, type, customQuestions)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="neon-glow bg-primary text-primary-foreground mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.02] sm:w-auto"
+        >
+          O WhatsApp não abriu? Toque aqui →
+        </a>
+        <button
+          type="button"
+          onClick={() => setSentToWhatsApp(false)}
+          className="mt-4 block w-full text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+        >
+          Corrigir meus dados
+        </button>
+      </div>
+    );
+  }
 
   if (confirmed) {
     const successContent = {
@@ -473,11 +536,17 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       >
         {mutation.isPending
           ? "Registrando perfil…"
-          : ctaLabel || "Ver horários disponíveis"}
+          : ctaLabel ||
+            (DIRECT_WHATSAPP ? "Enviar aplicação pelo WhatsApp →" : "Ver horários disponíveis")}
       </button>
       <p className="mt-5 text-center text-xs tracking-wide text-muted-foreground">
         Acesso mediante análise de perfil executivo.
       </p>
+      {DIRECT_WHATSAPP ? (
+        <p className="mt-2 text-center text-xs text-muted-foreground">
+          Ao enviar, o WhatsApp abre com os seus dados já preenchidos.
+        </p>
+      ) : (
       <p className="mt-2 text-center text-xs text-muted-foreground">
         Prefere conversar antes?{" "}
         <a
@@ -489,6 +558,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
           Chame no WhatsApp
         </a>
       </p>
+      )}
     </form>
   );
 }
