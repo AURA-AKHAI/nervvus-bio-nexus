@@ -8,6 +8,7 @@ import { heroLqip } from "@/lib/hero-lqip";
 import founderWebpSrcset from "@/assets/founder-geovane.jpg?w=480;800;1200&format=webp&as=srcset";
 import founderFallback from "@/assets/founder-geovane.jpg?w=800&format=jpeg";
 import type { MentoriaType } from "@/components/LeadModal";
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import {
   Accordion,
   AccordionContent,
@@ -32,6 +33,9 @@ const BreathingProtocol = lazy(() =>
 );
 const BookingCalendar = lazy(() =>
   import("@/components/BookingCalendar").then((m) => ({ default: m.BookingCalendar })),
+);
+const SprintOS = lazy(() =>
+  import("@/components/SprintOS").then((m) => ({ default: m.SprintOS })),
 );
 
 /** Warms the modal/form chunk on hover intent so opening feels instant. */
@@ -117,15 +121,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const navLinks = [
+const navLinks: { label: string; href: string; destaque?: boolean }[] = [
+  { label: "Sprint OS", href: "#sprint", destaque: true },
   { label: "Diagnóstico", href: "#diagnostico" },
   { label: "Metodologia", href: "#metodo" },
   { label: "Soluções (Prisma)", href: "#prisma" },
   { label: "O Fundador", href: "#fundador" },
   { label: "Agenda", href: "#agenda" },
 ];
-
-const WHATSAPP_NUMBER = "5561998068497";
 
 const waMsgs = {
   geral:
@@ -207,6 +210,11 @@ const pilares = [
 ];
 
 const faqItems = [
+  {
+    question: "Qual a diferença entre o Nervvus OS Sprint e as mentorias?",
+    answer:
+      "O Nervvus OS Sprint é uma intervenção prática de 30 dias focada na operação: agenda, delegação, acompanhamento do time e conversas difíceis, com 4 ativos prontos e 3 agentes de IA. O objetivo é devolver de 10 a 15 horas por semana ao líder. As mentorias PRISMA, VECTIS e HÉLIX são jornadas mais profundas de regulação biológica e desenvolvimento de liderança. Muitos líderes começam pelo Sprint para liberar tempo e seguem para a mentoria.",
+  },
   {
     question: "Não tenho tempo na minha agenda. Como encaixar os protocolos?",
     answer:
@@ -449,13 +457,18 @@ function Index() {
           >
             NERVVUS
           </a>
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-6 lg:gap-8 md:flex">
             {navLinks.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
-                className="text-xs tracking-wide text-muted-foreground transition-colors hover:text-primary"
+                className={
+                  l.destaque
+                    ? "inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary transition-all hover:bg-primary/20"
+                    : "text-xs tracking-wide text-muted-foreground transition-colors hover:text-primary"
+                }
               >
+                {l.destaque && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />}
                 {l.label}
               </a>
             ))}
@@ -486,6 +499,20 @@ function Index() {
           <HeroBackground />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_10%,var(--background)_78%)]" />
           <div className="relative mx-auto max-w-4xl text-center">
+            <a
+              href="#sprint"
+              className="hero-enter group mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/50 bg-black/50 py-1 pr-4 pl-1 text-xs text-foreground/90 backdrop-blur transition-all hover:border-primary hover:shadow-[0_0_30px_-8px_var(--primary)]"
+            >
+              <span className="bg-primary text-primary-foreground shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase">
+                Novo
+              </span>
+              <span className="truncate">
+                <b className="font-semibold text-primary">Nervvus OS Sprint</b>
+                <span className="hidden sm:inline"> · 10 a 15h livres por semana em 30 dias</span>
+              </span>
+              <span className="text-primary transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+            <br />
             <span className="hero-enter inline-block rounded-full border border-primary/25 bg-primary/5 px-4 py-1.5 text-[10px] tracking-[0.28em] text-primary uppercase">
               Tecnologia Biológica & Alta Performance Corporativa
             </span>
@@ -569,6 +596,29 @@ function Index() {
                 </article>
               ))}
             </div>
+          </div>
+        </DeferredSection>
+
+        {/* Programa em destaque: Nervvus OS Sprint */}
+        <DeferredSection
+          id="sprint"
+          className="relative scroll-mt-24 overflow-hidden border-y border-primary/15 bg-[#080a08] px-6 py-28"
+          fallback={<SectionSkeleton />}
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.035]"
+            style={{
+              backgroundImage:
+                "linear-gradient(#00FF66 1px, transparent 1px), linear-gradient(90deg, #00FF66 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+            }}
+          />
+          <div className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
+          <div className="pointer-events-none absolute right-0 bottom-0 h-[380px] w-[380px] rounded-full bg-violet-600/10 blur-[130px]" />
+          <div className="relative mx-auto max-w-6xl">
+            <Suspense fallback={<SectionSkeleton />}>
+              <SprintOS />
+            </Suspense>
           </div>
         </DeferredSection>
 
