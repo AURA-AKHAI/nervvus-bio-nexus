@@ -1073,7 +1073,7 @@ function Index() {
           <span className="font-display tracking-[0.3em] text-foreground">
             NERVVUS
           </span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <a href="#top" className="transition-colors hover:text-primary">
               Política de Privacidade
             </a>
@@ -1087,6 +1087,14 @@ function Index() {
               className="transition-colors hover:text-primary"
             >
               WhatsApp (61) 99806-8497
+            </a>
+            <a
+              href="https://www.linkedin.com/company/nervvus/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary"
+            >
+              LinkedIn
             </a>
             <a
               href="mailto:executivo@nervvus.com"
