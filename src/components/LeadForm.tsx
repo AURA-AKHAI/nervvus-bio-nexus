@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { BOOKING_URL } from "@/lib/booking";
+import { trackLinkedInConversion } from "@/lib/linkedin";
 import { submitLead } from "@/lib/leads.functions";
 import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
@@ -216,6 +217,7 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       const url = leadWhatsAppUrl(parsed.data, type, customQuestions);
       // Opened inside the submit handler (a user gesture), so it is not
       // treated as a popup; fall back to same-tab navigation if blocked.
+      trackLinkedInConversion("whatsapp");
       const win = window.open(url, "_blank");
       if (win) win.opener = null;
       else window.location.href = url;

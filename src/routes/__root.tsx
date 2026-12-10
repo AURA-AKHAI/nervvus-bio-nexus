@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { LINKEDIN_CONVERSIONS, LINKEDIN_PARTNER_ID } from "@/lib/linkedin";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -118,7 +119,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 // LinkedIn Insight Tag (Campaign Manager da NERVVUS): mede conversões e
 // permite reimpactar visitantes do site nos anúncios do LinkedIn.
-const LINKEDIN_PARTNER_ID = "11518881";
 const linkedInInsightTag = `
 _linkedin_partner_id = "${LINKEDIN_PARTNER_ID}";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
@@ -131,6 +131,14 @@ var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
+${
+  LINKEDIN_CONVERSIONS.whatsapp
+    ? `document.addEventListener("click", function(e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+if (a) window.lintrk("track", { conversion_id: ${Number(LINKEDIN_CONVERSIONS.whatsapp)} });
+}, true);`
+    : ""
+}
 `;
 
 function RootShell({ children }: { children: ReactNode }) {
