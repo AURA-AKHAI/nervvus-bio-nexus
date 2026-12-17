@@ -22,6 +22,7 @@ export type Database = {
           cancelado_em: string | null
           cargo: string | null
           created_at: string
+          custom_fields: Json | null
           email: string
           empresa: string | null
           faturamento: string | null
@@ -34,6 +35,7 @@ export type Database = {
           reminder_2h_sent: boolean | null
           status: Database["public"]["Enums"]["lead_status"]
           telefone: string | null
+          trilha: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -44,6 +46,7 @@ export type Database = {
           cancelado_em?: string | null
           cargo?: string | null
           created_at?: string
+          custom_fields?: Json | null
           email: string
           empresa?: string | null
           faturamento?: string | null
@@ -56,6 +59,7 @@ export type Database = {
           reminder_2h_sent?: boolean | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
+          trilha?: string | null
           updated_at?: string
         }
         Update: {
@@ -65,6 +69,7 @@ export type Database = {
           cancelado_em?: string | null
           cargo?: string | null
           created_at?: string
+          custom_fields?: Json | null
           email?: string
           empresa?: string | null
           faturamento?: string | null
@@ -77,7 +82,24 @@ export type Database = {
           reminder_2h_sent?: boolean | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
+          trilha?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      panel_admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -86,7 +108,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_panel_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       lead_status:
