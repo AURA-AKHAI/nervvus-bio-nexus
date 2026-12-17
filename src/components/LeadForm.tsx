@@ -7,6 +7,7 @@ import { BOOKING_URL } from "@/lib/booking";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { submitLead } from "@/lib/leads.functions";
 import { saveLeadFromBrowser } from "@/lib/leads.browser";
+import { alertNewLead } from "@/lib/lead-alert.functions";
 import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
 
@@ -221,6 +222,8 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       trackLinkedInConversion("whatsapp");
       // Also keep a copy in the database for the /painel; never blocks WhatsApp.
       void saveLeadFromBrowser(parsed.data, type);
+      // Email alert to contato@ (Radar + phone); never blocks WhatsApp.
+      void alertNewLead({ data: { ...parsed.data, trilha: type } }).catch(() => {});
       const win = window.open(url, "_blank");
       if (win) win.opener = null;
       else window.location.href = url;
