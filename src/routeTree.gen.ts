@@ -10,12 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PainelRouteImport } from './routes/painel'
 import { Route as GerirTokenRouteImport } from './routes/gerir/$token'
-import { Route as ApiPublicLeadsExportRouteImport } from './routes/api/public/leads-export'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PainelRoute = PainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GerirTokenRoute = GerirTokenRouteImport.update({
@@ -23,40 +28,35 @@ const GerirTokenRoute = GerirTokenRouteImport.update({
   path: '/gerir/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicLeadsExportRoute = ApiPublicLeadsExportRouteImport.update({
-  id: '/api/public/leads-export',
-  path: '/api/public/leads-export',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
-  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
-  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
-  '/api/public/leads-export': typeof ApiPublicLeadsExportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gerir/$token' | '/api/public/leads-export'
+  fullPaths: '/' | '/painel' | '/gerir/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gerir/$token' | '/api/public/leads-export'
-  id: '__root__' | '/' | '/gerir/$token' | '/api/public/leads-export'
+  to: '/' | '/painel' | '/gerir/$token'
+  id: '__root__' | '/' | '/painel' | '/gerir/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PainelRoute: typeof PainelRoute
   GerirTokenRoute: typeof GerirTokenRoute
-  ApiPublicLeadsExportRoute: typeof ApiPublicLeadsExportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,6 +68,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/painel': {
+      id: '/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof PainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gerir/$token': {
       id: '/gerir/$token'
       path: '/gerir/$token'
@@ -75,21 +82,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GerirTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/leads-export': {
-      id: '/api/public/leads-export'
-      path: '/api/public/leads-export'
-      fullPath: '/api/public/leads-export'
-      preLoaderRoute: typeof ApiPublicLeadsExportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PainelRoute: PainelRoute,
   GerirTokenRoute: GerirTokenRoute,
-  ApiPublicLeadsExportRoute: ApiPublicLeadsExportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

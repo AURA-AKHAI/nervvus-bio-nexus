@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { BOOKING_URL } from "@/lib/booking";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { submitLead } from "@/lib/leads.functions";
+import { saveLeadFromBrowser } from "@/lib/leads.browser";
 import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
 
@@ -218,6 +219,8 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       // Opened inside the submit handler (a user gesture), so it is not
       // treated as a popup; fall back to same-tab navigation if blocked.
       trackLinkedInConversion("whatsapp");
+      // Also keep a copy in the database for the /painel; never blocks WhatsApp.
+      void saveLeadFromBrowser(parsed.data, type);
       const win = window.open(url, "_blank");
       if (win) win.opener = null;
       else window.location.href = url;
