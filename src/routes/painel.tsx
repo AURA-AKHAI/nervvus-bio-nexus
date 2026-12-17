@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
 
+import { syncLeadAlertStatus } from "@/lib/lead-alert.functions";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/painel")({
@@ -402,7 +403,22 @@ function Leads() {
     if (error) {
       setLeads(prev);
       toast.error("Não foi possível mudar o status", { description: error.message });
-    } else toast.success(`Status: ${statusInfo(status).label}`);
+    } else {
+      toast.success(`Status: ${statusInfo(status).label}`);
+      // Mark the lead's alert email in contato@ as answered, so the Radar agrees.
+      syncLeadAlertStatus({ data: { leadId: id } })
+        .then(({ result }) => {
+          if (result === "failed")
+            toast.warning("Status salvo, mas o Radar não foi avisado", {
+              description: "Tente mudar o status de novo em alguns minutos.",
+            });
+        })
+        .catch(() =>
+          toast.warning("Status salvo, mas o Radar não foi avisado", {
+            description: "Tente mudar o status de novo em alguns minutos.",
+          }),
+        );
+    }
   }
 
   const kpi = useMemo(() => {

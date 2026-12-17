@@ -103,3 +103,60 @@ export async function sendLeadAlert(
     return "failed";
   }
 }
+
+const ALERT_SUBJECT = /^Novo lead do site:/i;
+
+/**
+ * Marks (or unmarks) as \Answered the alert emails of one lead in contato@,
+ * so the Radar shows the lead as handled once its status leaves "novo".
+ */
+export async function setAlertAnswered(
+  email: string,
+  answered: boolean,
+): Promise<"updated" | "none" | "skipped" | "failed"> {
+  const token = process.env["HOSTINGER_MAIL_API_TOKEN"]?.trim();
+  const mailbox = process.env["HOSTINGER_MAILBOX_ID"]?.trim();
+  if (!token || !mailbox || !/^AC[a-zA-Z0-9]+$/.test(mailbox)) return "skipped";
+  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  const needle = `E-mail: ${email.trim().toLowerCase()}`;
+  let touched = 0;
+  try {
+    for (const folder of ["INBOX", "INBOX.Junk"]) {
+      const base = `${API}/${mailbox}/folders/${encodeURIComponent(folder)}/messages`;
+      const found = await fetch(`${base}/search?perPage=50`, {
+        method: "POST",
+        redirect: "error",
+        headers,
+        body: JSON.stringify({ body: needle }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!found.ok) {
+        await found.body?.cancel();
+        if (folder === "INBOX") return "failed";
+        continue;
+      }
+      const json = (await found.json()) as { data?: { uid?: number; subject?: string }[] };
+      const uids = (json.data ?? [])
+        .filter((m) => Number.isInteger(m.uid) && ALERT_SUBJECT.test(m.subject ?? ""))
+        .map((m) => m.uid as number)
+        .slice(0, 100);
+      if (!uids.length) continue;
+      const res = await fetch(`${base}/flags`, {
+        method: "POST",
+        redirect: "error",
+        headers,
+        body: JSON.stringify(
+          answered ? { uids, addFlags: ["\\Answered"] } : { uids, removeFlags: ["\\Answered"] },
+        ),
+        signal: AbortSignal.timeout(10_000),
+      });
+      await res.body?.cancel();
+      if (!res.ok) return "failed";
+      touched += uids.length;
+    }
+    return touched ? "updated" : "none";
+  } catch {
+    console.error("[lead-alert] flag update error");
+    return "failed";
+  }
+}
