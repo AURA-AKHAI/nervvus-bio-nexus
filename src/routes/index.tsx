@@ -123,6 +123,7 @@ export const Route = createFileRoute("/")({
 
 const navLinks: { label: string; href: string; destaque?: boolean }[] = [
   { label: "Sprint OS", href: "#sprint", destaque: true },
+  { label: "NR-1 para empresas", href: "/nr-1" },
   { label: "Diagnóstico", href: "#diagnostico" },
   { label: "Metodologia", href: "#metodo" },
   { label: "Soluções (Prisma)", href: "#prisma" },
@@ -1074,6 +1075,9 @@ function Index() {
             NERVVUS
           </span>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <a href="/nr-1" className="transition-colors hover:text-primary">
+              NR-1 para empresas
+            </a>
             <a href="#top" className="transition-colors hover:text-primary">
               Política de Privacidade
             </a>

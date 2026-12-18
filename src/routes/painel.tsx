@@ -68,6 +68,7 @@ const TRILHA: Record<string, string> = {
   PRISMA: "Mentoria PRISMA",
   VECTIS: "Trilha VECTIS",
   HELIX: "Mentoria HÉLIX",
+  NR1: "Programa NR-1",
 };
 
 const COLUMNS =

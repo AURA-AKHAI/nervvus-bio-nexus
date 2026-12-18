@@ -40,7 +40,7 @@ export const leadSchema = z.object({
     .optional()
     .or(z.literal("")),
   trilha: z
-    .enum(["PRISMA", "VECTIS", "HELIX"])
+    .enum(["PRISMA", "VECTIS", "HELIX", "NR1"])
     .optional(),
   custom_fields: z.record(z.string()).optional(),
 });

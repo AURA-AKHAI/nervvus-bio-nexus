@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Nr1RouteImport } from './routes/nr-1'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as GerirTokenRouteImport } from './routes/gerir/$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Nr1Route = Nr1RouteImport.update({
+  id: '/nr-1',
+  path: '/nr-1',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelRoute = PainelRouteImport.update({
@@ -31,30 +37,34 @@ const GerirTokenRoute = GerirTokenRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/painel' | '/gerir/$token'
+  fullPaths: '/' | '/nr-1' | '/painel' | '/gerir/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/painel' | '/gerir/$token'
-  id: '__root__' | '/' | '/painel' | '/gerir/$token'
+  to: '/' | '/nr-1' | '/painel' | '/gerir/$token'
+  id: '__root__' | '/' | '/nr-1' | '/painel' | '/gerir/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Nr1Route: typeof Nr1Route
   PainelRoute: typeof PainelRoute
   GerirTokenRoute: typeof GerirTokenRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nr-1': {
+      id: '/nr-1'
+      path: '/nr-1'
+      fullPath: '/nr-1'
+      preLoaderRoute: typeof Nr1RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/painel': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Nr1Route: Nr1Route,
   PainelRoute: PainelRoute,
   GerirTokenRoute: GerirTokenRoute,
 }

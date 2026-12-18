@@ -13,6 +13,7 @@ const TRILHA: Record<string, string> = {
   PRISMA: "Mentoria PRISMA",
   VECTIS: "Trilha VECTIS",
   HELIX: "Mentoria HÉLIX",
+  NR1: "Programa NR-1",
 };
 
 // Simple in-memory limits: enough to stop someone flooding the inbox.
