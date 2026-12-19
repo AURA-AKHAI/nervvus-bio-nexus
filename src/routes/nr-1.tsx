@@ -12,8 +12,8 @@ const title = "NR-1 e riscos psicossociais para empresas | NERVVUS";
 const description = "Cumpra a NR-1 com um ciclo real: diagnóstico psicossocial por setor, inventário para o PGR, plano de ação e liderança treinada. Peça o diagnóstico NR-1 da sua empresa.";
 export const Route = createFileRoute("/nr-1")({
   head: () => ({
-    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://nervvus-bio-nexus.lovable.app/nr-1" }, { name: "twitter:card", content: "summary" }],
-    links: [{ rel: "canonical", href: "https://nervvus-bio-nexus.lovable.app/nr-1" }],
+    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://www.nervvus.com/nr-1" }, { name: "twitter:card", content: "summary" }],
+    links: [{ rel: "canonical", href: "https://www.nervvus.com/nr-1" }],
   }),
   component: NR1Page,
 });
@@ -48,7 +48,7 @@ const faqs = [
   ["As multas estão suspensas. Ainda preciso fazer?", "Sim. O STF suspendeu provisoriamente as sanções, não a obrigação. Desde 26/05/2026 a empresa precisa gerenciar os riscos psicossociais no GRO."],
   ["Quem assina o PGR?", "O profissional ou a consultoria de SST da sua empresa. A NERVVUS trabalha junto com essa pessoa e entrega o diagnóstico, o inventário psicossocial e o plano para anexar."],
   ["Minha empresa é pequena. Serve?", "Sim. O piloto atende empresas de até 300 funcionários. Microempresas e empresas de pequeno porte dispensadas do PGR também precisam avaliar esses riscos; nesse caso, segundo o MTE, a Avaliação Ergonômica Preliminar (AEP) é a principal evidência."],
-  ["Quanto custa?", "O investimento depende do número de funcionários e do escopo. Você recebe a proposta logo depois da conversa de diagnóstico."],
+  ["Quanto custa?", "O piloto começa em R$ 7.000 para empresas de até 50 funcionários. O valor final depende do número de funcionários e do escopo, e você recebe a proposta logo depois da conversa de diagnóstico."],
   ["Vocês atendem fora de Brasília?", "Sim. O diagnóstico e a escuta funcionam online. Atividades presenciais fora do DF têm deslocamento à parte."],
   ["Quando começa?", "Os pilotos de janeiro começam em 12/01/2027. As vagas são poucas porque o Geovane conduz cada piloto pessoalmente."],
 ];
@@ -93,7 +93,9 @@ function NR1Page() {
       </Section>
       <Section id="programa" title="Programa Piloto NR-1 · 90 dias" subtitle="Um ciclo completo, conduzido pela NERVVUS junto com o profissional de SST da sua empresa.">
         <div className="grid gap-8 md:grid-cols-3">{phases.map(([heading, text], index) => <article key={heading} className="relative border-l border-primary/30 pl-6 md:border-t md:border-l-0 md:pt-7 md:pl-0"><span className="absolute -top-1 -left-1.5 h-3 w-3 rounded-full bg-primary md:-top-1.5 md:left-0" aria-hidden="true" /><span className="font-display text-xs tracking-widest text-primary" aria-hidden="true">0{index + 1}</span><h3 className="font-display mt-3 text-xl font-semibold">{heading}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p></article>)}</div>
-        <div className="glass-panel mt-12 rounded-3xl p-6 sm:p-8"><h3 className="font-display text-xl font-semibold">O que sua empresa tem em mãos no fim</h3><ul className="mt-7 grid gap-5 sm:grid-cols-2">{deliverables.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-6"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul></div><a href="#pedido" className={`${primaryButton} mt-8`}>Pedir o diagnóstico NR-1 →</a>
+        <div className="glass-panel mt-12 rounded-3xl p-6 sm:p-8"><h3 className="font-display text-xl font-semibold">O que sua empresa tem em mãos no fim</h3><ul className="mt-7 grid gap-5 sm:grid-cols-2">{deliverables.map((item) => <li key={item} className="flex items-start gap-3 text-sm leading-6"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul></div>
+        <p className="mt-8 text-sm leading-6 text-muted-foreground">Investimento a partir de R$ 7.000 para empresas de até 50 funcionários. Proposta fechada depois da conversa de diagnóstico.</p>
+        <a href="#pedido" className={`${primaryButton} mt-8`}>Pedir o diagnóstico NR-1 →</a>
       </Section>
       <Section title="A gente soma, não substitui"><div className="grid gap-8 md:grid-cols-[1.5fr_1fr]"><p className="max-w-2xl text-lg leading-8 text-muted-foreground">O PGR da sua empresa continua sendo assinado por quem já assina: o seu técnico, engenheiro ou consultoria de SST. A NERVVUS entra com o diagnóstico psicossocial, a escuta dos trabalhadores, o plano para a liderança e o treinamento.</p><aside className="glass-panel rounded-2xl p-6"><h3 className="font-display text-xl font-semibold">É consultoria de SST ou contabilidade?</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">Seus clientes também precisam disso. Vamos conversar sobre parceria.</p><a href={waHref("Olá, Geovane! Vi a página NR-1 da NERVVUS e quero conversar sobre parceria para atender meus clientes.")} target="_blank" rel="noopener noreferrer" className={`${secondaryButton} mt-5`}><WhatsAppIcon />Falar sobre parceria</a></aside></div></Section>
       <Section title="Anonimato em que o funcionário acredita"><div className="grid gap-4 sm:grid-cols-2">{privacy.map((item) => <div key={item} className="flex gap-4 rounded-2xl border border-border/70 p-6"><ShieldCheck className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" /><p className="text-sm leading-7 text-muted-foreground">{item}</p></div>)}</div></Section>
