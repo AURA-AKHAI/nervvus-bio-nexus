@@ -1,5 +1,11 @@
 # Tarefas
-- [ ] Criar a página NR-1 e o formulário independente com o conteúdo solicitado.
-- [ ] Acrescentar NR1 à validação e aos mapas; inserir os dois links na home.
-- [ ] Verificar check-up, formulário, navegação e apresentação no computador e celular, sem modificar dados reais.
-- [ ] Revisar e salvar as alterações sem publicar.
+- [x] Criar a página NR-1 e o formulário independente com o conteúdo solicitado.
+- [x] Acrescentar NR1 à validação e aos mapas; inserir os dois links na home.
+- [x] Verificar check-up, formulário, navegação e apresentação no computador e celular, sem modificar dados reais.
+- [x] Revisar e salvar as alterações sem publicar.
+- [x] Páginas de Política de Privacidade (/privacidade) e Termos de Uso (/termos), com links nos rodapés.
+- [x] sitemap.xml e linha Sitemap no robots.txt.
+- [x] Imagens de compartilhamento da marca (og-nervvus.jpg e og-nr1.jpg).
+- [ ] Confirmar preço da NR-1 (piloto a partir de R$ 7.000) e completar razão social/CNPJ na Política de Privacidade.
+- [ ] Publicar no Lovable e testar um envio real do formulário NR-1 (painel + alerta no contato@).
+- [ ] Enviar o sitemap no Google Search Console.

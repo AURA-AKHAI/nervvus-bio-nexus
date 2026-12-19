@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Nr1RouteImport } from './routes/nr-1'
 import { Route as PainelRouteImport } from './routes/painel'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as GerirTokenRouteImport } from './routes/gerir/$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +31,16 @@ const PainelRoute = PainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GerirTokenRoute = GerirTokenRouteImport.update({
   id: '/gerir/$token',
   path: '/gerir/$token',
@@ -39,12 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRoutesById {
@@ -52,20 +68,32 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/nr-1': typeof Nr1Route
   '/painel': typeof PainelRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/nr-1' | '/painel' | '/gerir/$token'
+  fullPaths:
+    '/' | '/nr-1' | '/painel' | '/privacidade' | '/termos' | '/gerir/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nr-1' | '/painel' | '/gerir/$token'
-  id: '__root__' | '/' | '/nr-1' | '/painel' | '/gerir/$token'
+  to: '/' | '/nr-1' | '/painel' | '/privacidade' | '/termos' | '/gerir/$token'
+  id:
+    | '__root__'
+    | '/'
+    | '/nr-1'
+    | '/painel'
+    | '/privacidade'
+    | '/termos'
+    | '/gerir/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Nr1Route: typeof Nr1Route
   PainelRoute: typeof PainelRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  TermosRoute: typeof TermosRoute
   GerirTokenRoute: typeof GerirTokenRoute
 }
 
@@ -92,6 +120,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PainelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gerir/$token': {
       id: '/gerir/$token'
       path: '/gerir/$token'
@@ -106,6 +148,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Nr1Route: Nr1Route,
   PainelRoute: PainelRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  TermosRoute: TermosRoute,
   GerirTokenRoute: GerirTokenRoute,
 }
 export const routeTree = rootRouteImport
