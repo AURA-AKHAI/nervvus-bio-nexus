@@ -57,8 +57,9 @@ const sections: LegalSection[] = [
             se você decidir enviá-las, por formulário ou WhatsApp.
           </li>
           <li>
-            <strong>Navegação:</strong> dados técnicos (endereço IP, navegador, páginas visitadas) e
-            cookies de medição, descritos no item 6.
+            <strong>Navegação:</strong> dados técnicos (endereço IP, navegador, páginas visitadas),
+            de onde você chegou ao site (por exemplo, um anúncio ou post do LinkedIn) e qual botão
+            usou para nos chamar, além de cookies de medição, descritos no item 6.
           </li>
         </ul>
         <p>

@@ -6,6 +6,7 @@ import { saveLeadFromBrowser } from "@/lib/leads.browser";
 import { alertNewLead } from "@/lib/lead-alert.functions";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { waHref } from "@/lib/contact";
+import { attributionFields } from "@/lib/attribution";
 import { employeeOptions, stageOptions, nr1LeadSchema, nr1WhatsAppUrl } from "@/lib/nr1";
 
 export const nr1DirectHref = waHref("Olá, Geovane! Vim pela página NR-1 da NERVVUS e quero entender como funciona o piloto.");
@@ -38,7 +39,7 @@ export default function NR1LeadForm({ checkup }: { checkup: string }) {
       nome: read("nome"), cargo: read("cargo"), empresa: read("empresa"),
       email: read("email"), telefone: read("telefone"), mensagem: read("mensagem"),
       faturamento: "", trilha: "NR1" as const,
-      custom_fields: { funcionarios: read("funcionarios"), estagio: read("estagio"), checkup },
+      custom_fields: { funcionarios: read("funcionarios"), estagio: read("estagio"), checkup, ...attributionFields() },
     };
     const parsed = leadSchema.safeParse(data);
     const qualified = nr1LeadSchema.safeParse(data);
@@ -82,7 +83,7 @@ export default function NR1LeadForm({ checkup }: { checkup: string }) {
       </div>
       <input type="hidden" name="checkup" value={checkup} />
       <button type="submit" className="neon-glow mt-6 w-full cursor-pointer rounded-full bg-primary px-6 py-4 font-semibold text-primary-foreground transition hover:brightness-110">Pedir meu diagnóstico NR-1 →</button>
-      <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">Ao enviar, o WhatsApp abre com os seus dados já preenchidos.</p>
+      <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">Ao enviar, o WhatsApp abre com os seus dados já preenchidos. Usamos esses dados só para responder ao seu pedido, como explica a nossa <a href="/privacidade" target="_blank" rel="noopener" className="text-primary underline-offset-4 hover:underline">Política de Privacidade</a>.</p>
       <p className="mt-3 text-center text-sm"><a href={nr1DirectHref} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">Prefere falar direto? Chame no WhatsApp</a></p>
     </form>
     {sentHref && <div role="status" className="py-8 text-center"><WhatsAppIcon className="mx-auto h-10 w-10 text-primary" /><h3 className="font-display mt-5 text-2xl font-semibold">Abrimos o WhatsApp com os seus dados</h3><p className="mt-4 text-muted-foreground">É só tocar em enviar na conversa. O Geovane responde em até 24h.</p><a href={sentHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full bg-primary px-6 py-4 font-semibold text-primary-foreground">O WhatsApp não abriu? Toque aqui →</a><button type="button" onClick={() => setSentHref("")} className="mx-auto mt-5 block cursor-pointer text-sm text-primary underline underline-offset-4">Corrigir meus dados</button></div>}

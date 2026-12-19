@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { LINKEDIN_CONVERSIONS, LINKEDIN_PARTNER_ID } from "@/lib/linkedin";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { captureEntry, trackCtaClicks } from "@/lib/attribution";
 
 function NotFoundComponent() {
   return (
@@ -166,6 +167,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Origem do lead: primeira entrada da visita (UTMs, site) e último CTA clicado.
+  useEffect(() => {
+    captureEntry();
+    return trackCtaClicks();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

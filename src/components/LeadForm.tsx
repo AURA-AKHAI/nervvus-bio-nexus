@@ -7,6 +7,7 @@ import { BOOKING_URL } from "@/lib/booking";
 import { trackLinkedInConversion } from "@/lib/linkedin";
 import { submitLead } from "@/lib/leads.functions";
 import { saveLeadFromBrowser } from "@/lib/leads.browser";
+import { attributionFields } from "@/lib/attribution";
 import { alertNewLead } from "@/lib/lead-alert.functions";
 import { getAvailableSlots, bookDiagnostic } from "@/lib/scheduling.functions";
 import { leadSchema, type LeadInput } from "@/lib/leads.schema";
@@ -201,7 +202,11 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const dataToValidate = { ...values, trilha: type };
+    const dataToValidate = {
+      ...values,
+      trilha: type,
+      custom_fields: { ...(values.custom_fields || {}), ...attributionFields() },
+    };
     const parsed = leadSchema.safeParse(dataToValidate);
     if (!parsed.success) {
       const next: Partial<Record<keyof LeadInput, string>> = {};
@@ -558,6 +563,18 @@ export function LeadForm({ type, customQuestions, ctaLabel, onSuccess }: LeadFor
       </button>
       <p className="mt-5 text-center text-xs tracking-wide text-muted-foreground">
         Acesso mediante análise de perfil executivo.
+      </p>
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        Usamos seus dados só para responder à sua aplicação, como explica a nossa{" "}
+        <a
+          href="/privacidade"
+          target="_blank"
+          rel="noopener"
+          className="text-primary underline-offset-4 hover:underline"
+        >
+          Política de Privacidade
+        </a>
+        .
       </p>
       {DIRECT_WHATSAPP ? (
         <p className="mt-2 text-center text-xs text-muted-foreground">

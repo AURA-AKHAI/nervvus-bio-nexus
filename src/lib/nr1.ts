@@ -1,7 +1,7 @@
 import { leadSchema, type LeadInput } from "./leads.schema";
 import { waHref } from "./contact";
 
-export const employeeOptions = ["Até 50", "51 a 100", "101 a 300", "Mais de 300"] as const;
+export const employeeOptions = ["Até 19", "20 a 50", "51 a 100", "101 a 300", "Mais de 300"] as const;
 export const stageOptions = ["Ainda não começamos", "Aplicamos só o questionário", "Temos inventário, mas sem plano de ação", "Já temos o ciclo e queremos revisar"] as const;
 
 export function checkupResult(yes: number) {

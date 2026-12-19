@@ -64,7 +64,7 @@ export function buildLeadAlert(data: LeadInput) {
     ...(custom.length
       ? [
           "",
-          "Respostas da trilha:",
+          "Respostas e origem do lead:",
           ...custom.map(([k, v]) => `- ${k.replace(/_/g, " ")}: ${clean(v)}`),
         ]
       : []),

@@ -137,6 +137,9 @@ function heat(lead: Lead) {
     s += 2;
   if ((lead.mensagem ?? "").length > 80) s += 1;
   if (lead.trilha) s += 1;
+  // NR-1: porte da empresa (abaixo de 20 funcionários raramente fecha o piloto).
+  const porte = lead.custom_fields?.["funcionarios"] ?? "";
+  if (/^(20 a 50|51 a 100|101 a 300|Mais de 300)$/.test(porte)) s += 2;
   return s >= 4 ? "Quente" : s >= 2 ? "Morno" : "Frio";
 }
 
@@ -153,8 +156,14 @@ function toCSV(leads: Lead[]) {
     "status",
     "mensagem",
   ];
+  const extra = ["funcionarios", "origem_canal", "origem_campanha", "origem_botao"];
   const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  return [cols.join(","), ...leads.map((l) => cols.map((c) => esc(l[c])).join(","))].join("\n");
+  return [
+    [...cols, ...extra].join(","),
+    ...leads.map((l) =>
+      [...cols.map((c) => esc(l[c])), ...extra.map((k) => esc(l.custom_fields?.[k]))].join(","),
+    ),
+  ].join("\n");
 }
 
 /* ---------- page ---------- */
