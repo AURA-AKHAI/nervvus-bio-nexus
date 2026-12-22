@@ -6,6 +6,8 @@
 - [x] Páginas de Política de Privacidade (/privacidade) e Termos de Uso (/termos), com links nos rodapés.
 - [x] sitemap.xml e linha Sitemap no robots.txt.
 - [x] Imagens de compartilhamento da marca (og-nervvus.jpg e og-nr1.jpg).
-- [ ] Confirmar preço da NR-1 (piloto a partir de R$ 7.000) e completar razão social/CNPJ na Política de Privacidade.
-- [ ] Publicar no Lovable e testar um envio real do formulário NR-1 (painel + alerta no contato@).
+- [x] Preço da NR-1 mantido na página (piloto a partir de R$ 7.000).
+- [x] Site publicado na Hostinger; envio automático ligado: todo push na main vai ao ar em nervvus.com.
+- [ ] Completar razão social/CNPJ na Política de Privacidade (aguardando o contador).
+- [ ] Testar um envio real do formulário NR-1 (painel + alerta no contato@).
 - [ ] Enviar o sitemap no Google Search Console.
