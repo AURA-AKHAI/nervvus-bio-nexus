@@ -15,6 +15,7 @@ import { Route as PainelRouteImport } from './routes/painel'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as GerirTokenRouteImport } from './routes/gerir/$token'
+import { Route as ApiLeadsLinkedinRouteImport } from './routes/api/leads/linkedin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const GerirTokenRoute = GerirTokenRouteImport.update({
   path: '/gerir/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadsLinkedinRoute = ApiLeadsLinkedinRouteImport.update({
+  id: '/api/leads/linkedin',
+  path: '/api/leads/linkedin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/leads/linkedin': typeof ApiLeadsLinkedinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/leads/linkedin': typeof ApiLeadsLinkedinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,13 +79,27 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/termos': typeof TermosRoute
   '/gerir/$token': typeof GerirTokenRoute
+  '/api/leads/linkedin': typeof ApiLeadsLinkedinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/nr-1' | '/painel' | '/privacidade' | '/termos' | '/gerir/$token'
+    | '/'
+    | '/nr-1'
+    | '/painel'
+    | '/privacidade'
+    | '/termos'
+    | '/gerir/$token'
+    | '/api/leads/linkedin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nr-1' | '/painel' | '/privacidade' | '/termos' | '/gerir/$token'
+  to:
+    | '/'
+    | '/nr-1'
+    | '/painel'
+    | '/privacidade'
+    | '/termos'
+    | '/gerir/$token'
+    | '/api/leads/linkedin'
   id:
     | '__root__'
     | '/'
@@ -86,6 +108,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/termos'
     | '/gerir/$token'
+    | '/api/leads/linkedin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,6 +118,7 @@ export interface RootRouteChildren {
   PrivacidadeRoute: typeof PrivacidadeRoute
   TermosRoute: typeof TermosRoute
   GerirTokenRoute: typeof GerirTokenRoute
+  ApiLeadsLinkedinRoute: typeof ApiLeadsLinkedinRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GerirTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/leads/linkedin': {
+      id: '/api/leads/linkedin'
+      path: '/api/leads/linkedin'
+      fullPath: '/api/leads/linkedin'
+      preLoaderRoute: typeof ApiLeadsLinkedinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -151,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadeRoute: PrivacidadeRoute,
   TermosRoute: TermosRoute,
   GerirTokenRoute: GerirTokenRoute,
+  ApiLeadsLinkedinRoute: ApiLeadsLinkedinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
