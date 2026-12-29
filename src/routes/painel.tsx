@@ -477,6 +477,67 @@ function Leads() {
     URL.revokeObjectURL(a.href);
   }
 
+  const [importing, setImporting] = useState(false);
+
+  async function importLinkedIn(file: File) {
+    setImporting(true);
+    try {
+      const { leadsFromLinkedInCSV, leadKeys } = await import("@/lib/linkedin-csv");
+      const rows = leadsFromLinkedInCSV(await file.text());
+      if (!rows.length) {
+        toast.error("Planilha vazia", { description: "Nenhuma linha de lead foi encontrada." });
+        return;
+      }
+      const seen = new Set(leads.flatMap((l) => leadKeys(l)));
+      const supabase = await getClient();
+      let added = 0;
+      let repeated = 0;
+      const problems: string[] = [];
+      for (const row of rows) {
+        if (!row.ok) {
+          problems.push(`linha ${row.line}: ${row.error}`);
+          continue;
+        }
+        const keys = leadKeys(row.lead);
+        if (keys.some((k) => seen.has(k))) {
+          repeated++;
+          continue;
+        }
+        const { lead } = row;
+        const { error } = await supabase.from("lead_requests").insert({
+          nome: lead.nome,
+          email: lead.email.toLowerCase(),
+          telefone: lead.telefone,
+          empresa: lead.empresa,
+          cargo: lead.cargo,
+          faturamento: null,
+          mensagem: lead.mensagem || null,
+          trilha: lead.trilha ?? "NR1",
+          custom_fields: lead.custom_fields || {},
+          origem: "landing_page",
+        } as never);
+        if (error) problems.push(`linha ${row.line}: ${error.message}`);
+        else {
+          added++;
+          keys.forEach((k) => seen.add(k));
+        }
+      }
+      const summary = `${added} ${added === 1 ? "lead novo" : "leads novos"}, ${repeated} já ${
+        repeated === 1 ? "estava" : "estavam"
+      } no painel${problems.length ? `, ${problems.length} com problema` : ""}.`;
+      if (problems.length)
+        toast.warning(summary, { description: problems.slice(0, 4).join(" · "), duration: 15000 });
+      else toast.success(summary);
+      void load();
+    } catch (err) {
+      toast.error("Não foi possível ler a planilha", {
+        description: err instanceof Error ? err.message : String(err),
+      });
+    } finally {
+      setImporting(false);
+    }
+  }
+
   const headline =
     kpi.waiting === 0
       ? "Nenhum lead esperando resposta."
@@ -523,6 +584,24 @@ function Leads() {
         >
           Exportar CSV
         </button>
+        <label
+          title="No Campaign Manager: Formulários de geração de leads → Baixar leads (.csv)"
+          className={`cursor-pointer rounded-full border border-primary/40 px-4 py-2 text-xs text-primary hover:bg-primary/10 ${
+            importing ? "pointer-events-none opacity-50" : ""
+          }`}
+        >
+          {importing ? "Importando…" : "Importar do LinkedIn"}
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void importLinkedIn(f);
+            }}
+          />
+        </label>
         {typeof Notification !== "undefined" && Notification.permission === "default" && (
           <button
             onClick={() => Notification.requestPermission()}
